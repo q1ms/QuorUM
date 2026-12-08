@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06060a">
+    <title>Quorum | Weekly Progress 6</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #06060a;
+            --surface: rgba(255, 255, 255, 0.035);
+            --surface-hover: rgba(255, 255, 255, 0.065);
+            --text-primary: #f4f4f5;
+            --text-secondary: #a1a1aa;
+            --accent: #6ee7b7;
+            --accent-glow: rgba(110, 231, 183, 0.15);
+            --purple: #a78bfa;
+            --blue: #60a5fa;
+            --orange: #fbbf72;
+            --border: rgba(255, 255, 255, 0.09);
+            --border-hover: rgba(255, 255, 255, 0.2);
+            --radius-sm: 10px;
+            --radius-md: 18px;
+            --radius-lg: 28px;
+            --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --mono: 'JetBrains Mono', monospace;
+            --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            position: relative;
+        }
+        a { color: inherit; }
+
+        /* BACKGROUND */
+        .bg-layer { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+        .bg-base {
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(110, 231, 183, .09), transparent),
+                radial-gradient(ellipse 60% 40% at 100% 50%, rgba(167, 139, 250, .07), transparent),
+                radial-gradient(ellipse 60% 40% at 0% 80%, rgba(96, 165, 250, .06), transparent);
+        }
+        .bg-grid {
+            position: absolute; inset: 0;
+            background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+            background-size: 64px 64px;
+            mask-image: radial-gradient(ellipse 100% 100% at 50% 50%, black 30%, transparent 82%);
+            -webkit-mask-image: radial-gradient(ellipse 100% 100% at 50% 50%, black 30%, transparent 82%);
+        }
+        .bg-orb { position: absolute; border-radius: 50%; filter: blur(100px); opacity: .45; will-change: transform; }
+        .orb-1 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(110,231,183,.4), transparent 70%); top: -10%; left: -10%; }
+        .orb-2 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(167,139,250,.3), transparent 70%); top: 40%; right: -15%; }
+        .orb-3 { width: 450px; height: 450px; background: radial-gradient(circle, rgba(96,165,250,.25), transparent 70%); bottom: -10%; left: 30%; }
+        .bg-spotlight { position: absolute; width: 800px; height: 800px; border-radius: 50%; background: radial-gradient(circle, rgba(110,231,183,.075), transparent 60%); pointer-events: none; transform: translate(-50%,-50%); left: 0; top: 0; will-change: left,top; }
+        .bg-noise { position: absolute; inset: 0; opacity: .03; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); mix-blend-mode: overlay; }
+        .bg-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 40%, rgba(6,6,10,.82) 100%); }
+
+        /* NAVIGATION */
+        .scroll-progress { position: fixed; top: 0; left: 0; height: 2px; width: 0; background: linear-gradient(90deg,var(--accent),var(--purple),var(--blue)); z-index: 1000; box-shadow: 0 0 10px var(--accent-glow); }
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            padding: 1.15rem 2.5rem; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(6,6,10,.42); backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%); border-bottom: 1px solid var(--border);
+            transition: background .35s var(--ease-out);
+        }
+        nav.scrolled { background: rgba(6,6,10,.88); }
+        .nav-brand { display: flex; align-items: center; gap: .45rem; text-decoration: none; font-weight: 800; font-size: 1.2rem; letter-spacing: -.03em; }
+        .nav-brand .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); animation: pulse 2s infinite; }
+        @keyframes pulse { 50% { opacity: .55; transform: scale(.82); } }
+        .nav-links { display: flex; gap: 1.65rem; }
+        .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: .82rem; font-weight: 500; transition: color .25s; }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* GLOBAL LAYOUT */
+        .container { max-width: 1180px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 1; }
+        section { padding: 7.5rem 0; min-height: 68vh; display: flex; flex-direction: column; justify-content: center; position: relative; }
+        h1,h2,h3 { font-weight: 800; letter-spacing: -.035em; line-height: 1.12; }
+        h1 { font-size: clamp(2.7rem,6vw,5rem); }
+        h2 { font-size: clamp(2rem,4vw,3.35rem); margin-bottom: 1.25rem; }
+        h3 { font-size: 1.1rem; font-weight: 650; letter-spacing: -.015em; }
+        p { color: var(--text-secondary); font-size: 1rem; max-width: 70ch; }
+        .section-intro { margin-bottom: 2.2rem; }
+        .section-intro p { font-size: 1.02rem; }
+        .eyebrow { display: inline-block; font-family: var(--mono); font-size: .73rem; color: var(--accent); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 1rem; }
+        .hero { min-height: 100vh; padding-top: 10rem; }
+        .hero-label {
+            display: inline-flex; align-items: center; gap: .55rem; margin-bottom: 2rem;
+            padding: .5rem 1rem; border: 1px solid rgba(110,231,183,.25); border-radius: 100px;
+            background: rgba(110,231,183,.06); color: var(--accent); backdrop-filter: blur(10px);
+            font-size: .73rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em;
+        }
+        .hero-label::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+        .hero h1 { margin-bottom: 1.4rem; }
+        .gradient { background: linear-gradient(135deg,var(--accent),var(--purple)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-copy { font-size: 1.15rem; margin-bottom: 2rem; max-width: 680px; }
+        .hero-meta { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 2rem; }
+        .meta-chip { border: 1px solid var(--border); background: var(--surface); color: var(--text-secondary); border-radius: 100px; padding: .55rem .9rem; font-size: .78rem; }
+        .meta-chip strong { color: var(--text-primary); font-weight: 650; }
+        .scroll-cue { display: inline-flex; align-items: center; gap: .7rem; margin-top: 3.5rem; color: var(--text-secondary); font-size: .78rem; letter-spacing: .06em; }
+        .scroll-cue span { display: inline-block; width: 32px; height: 1px; background: var(--accent); }
+
+        /* CARDS */
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(245px,1fr)); gap: 1rem; margin-top: 2.1rem; }
+        .card {
+            position: relative; overflow: hidden; padding: 1.65rem; border: 1px solid var(--border); border-radius: var(--radius-md);
+            background: var(--surface); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            transition: transform .35s var(--ease-out), border-color .35s, background .35s;
+        }
+        .card::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(110,231,183,.07),transparent 42%); transition: opacity .3s; }
+        .card:hover { transform: translateY(-4px); border-color: var(--border-hover); background: var(--surface-hover); }
+        .card:hover::after { opacity: 1; }
+        .card > * { position: relative; z-index: 1; }
+        .card-tag { display: block; color: var(--accent); font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .8rem; }
+        .card h3 { margin-bottom: .65rem; }
+        .card p { font-size: .9rem; line-height: 1.7; }
+        .icon-mark { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 1rem; color: var(--accent); background: rgba(110,231,183,.08); border: 1px solid rgba(110,231,183,.18); font-family: var(--mono); font-weight: 700; }
+
+        /* CALLOUT / TAGS */
+        .callout { padding: 1.25rem 1.4rem; border: 1px solid rgba(110,231,183,.18); border-left: 3px solid var(--accent); border-radius: 0 var(--radius-md) var(--radius-md) 0; background: rgba(110,231,183,.045); color: var(--text-secondary); margin-top: 1.5rem; }
+        .callout strong { color: var(--text-primary); }
+        .tag-row { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1rem; }
+        .tag { padding: .42rem .7rem; border-radius: 100px; background: rgba(167,139,250,.08); border: 1px solid rgba(167,139,250,.18); color: #c4b5fd; font-size: .76rem; }
+
+        /* FDD DIAGRAMS */
+        .diagram-shell { border: 1px solid var(--border); border-radius: var(--radius-lg); background: rgba(10,10,16,.72); padding: 1.5rem; overflow: hidden; box-shadow: 0 24px 80px rgba(0,0,0,.22); }
+        .diagram-heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.2rem; flex-wrap: wrap; }
+        .diagram-heading h3 { font-size: 1rem; }
+        .diagram-note { color: var(--text-secondary); font-size: .75rem; font-family: var(--mono); }
+        .diagram-scroll { overflow-x: auto; padding: .5rem .25rem 1.25rem; scrollbar-color: rgba(110,231,183,.35) rgba(255,255,255,.04); scrollbar-width: thin; }
+        .tree { min-width: 850px; text-align: center; padding: .25rem .4rem .5rem; }
+        .tree ul { position: relative; display: flex; justify-content: center; padding: 1.65rem 0 0; margin: 0; list-style: none; }
+        .tree > ul { padding-top: 1.5rem; }
+        .tree li { position: relative; display: flex; flex-direction: column; align-items: center; flex: 1 1 0; min-width: 0; padding: 1.45rem .45rem 0; }
+        .tree li::before, .tree li::after { content: ''; position: absolute; top: 0; right: 50%; width: 50%; border-top: 1px solid rgba(110,231,183,.38); height: 1.45rem; }
+        .tree li::after { right: auto; left: 50%; border-left: 1px solid rgba(110,231,183,.38); }
+        .tree li:only-child::before, .tree li:only-child::after { display: none; }
+        .tree li:first-child::before, .tree li:last-child::after { border: 0 none; }
+        .tree li:last-child::before { border-right: 1px solid rgba(110,231,183,.38); border-radius: 0 7px 0 0; }
+        .tree li:first-child::after { border-radius: 7px 0 0 0; }
+        .tree ul ul::before { content: ''; position: absolute; top: 0; left: 50%; height: 1.45rem; border-left: 1px solid rgba(110,231,183,.38); }
+        .tree .node { width: 100%; max-width: 245px; position: relative; z-index: 2; padding: .85rem .8rem; border: 1px solid rgba(110,231,183,.25); border-radius: 12px; background: linear-gradient(145deg,rgba(110,231,183,.1),rgba(255,255,255,.035)); color: var(--text-primary); font-size: .78rem; font-weight: 650; line-height: 1.4; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+        .tree .node .num { display: block; margin-bottom: .25rem; color: var(--accent); font: 600 .66rem var(--mono); letter-spacing: .04em; }
+        .tree .root-node { max-width: 460px; margin: 0 auto; border-color: rgba(167,139,250,.48); background: linear-gradient(135deg,rgba(167,139,250,.17),rgba(110,231,183,.09)); font-size: .88rem; }
+        .tree .root-node .num { color: #c4b5fd; }
+        .tree .branch-node { min-height: 76px; display: flex; flex-direction: column; justify-content: center; border-color: rgba(96,165,250,.35); background: linear-gradient(145deg,rgba(96,165,250,.11),rgba(255,255,255,.035)); }
+        .tree .branch-node .num { color: var(--blue); }
+        .tree .leaf-list { display: flex; flex-direction: column; gap: .48rem; width: 100%; padding-top: 1.55rem; }
+        .tree .leaf-list::before { height: 1.35rem; }
+        .tree .leaf-list li { padding: 0; width: 100%; flex: none; }
+        .tree .leaf-list li::before, .tree .leaf-list li::after { display: none; }
+        .tree .leaf { max-width: 225px; width: 100%; padding: .62rem .65rem; border-color: rgba(255,255,255,.11); background: rgba(255,255,255,.045); color: #d4d4d8; font-size: .7rem; font-weight: 500; }
+        .tree .leaf .num { color: var(--text-secondary); font-size: .62rem; }
+        .tree-four { min-width: 960px; }
+        .tree-six { min-width: 1180px; }
+        .tree-six .node { max-width: 190px; }
+        .tree-six .leaf { max-width: 180px; }
+        .diagram-legend { display: flex; flex-wrap: wrap; gap: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: .72rem; }
+        .legend-item { display: inline-flex; align-items: center; gap: .45rem; }
+        .legend-dot { width: 9px; height: 9px; border-radius: 3px; background: var(--purple); }
+        .legend-dot.branch { background: var(--blue); }
+        .legend-dot.leaf { background: #71717a; }
+        .diagram-tip { margin-top: .85rem; font-size: .78rem; color: var(--text-secondary); }
+        .diagram-tip strong { color: var(--accent); }
+
+        /* LIMITATIONS */
+        .issue-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .85rem; margin-top: 2rem; }
+        .issue { display: flex; gap: .9rem; align-items: flex-start; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); padding: 1.15rem; }
+        .issue-icon { flex: 0 0 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; color: var(--orange); background: rgba(251,191,114,.09); border: 1px solid rgba(251,191,114,.2); font-family: var(--mono); font-weight: 700; font-size: .75rem; }
+        .issue h3 { font-size: .94rem; margin-bottom: .25rem; }
+        .issue p { font-size: .82rem; }
+
+        /* PILLARS */
+        .pillar { border-top: 2px solid var(--accent); }
+        .pillar.verify { border-top-color: var(--purple); }
+        .pillar.rate { border-top-color: var(--blue); }
+        .pillar.verify .icon-mark { color: var(--purple); border-color: rgba(167,139,250,.24); background: rgba(167,139,250,.08); }
+        .pillar.rate .icon-mark { color: var(--blue); border-color: rgba(96,165,250,.24); background: rgba(96,165,250,.08); }
+
+        /* COMPARISON */
+        .comparison-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); background: rgba(255,255,255,.025); margin-top: 2rem; }
+        table { width: 100%; border-collapse: collapse; min-width: 650px; }
+        th,td { text-align: left; padding: 1rem 1.2rem; border-bottom: 1px solid var(--border); font-size: .86rem; }
+        th { color: var(--text-primary); font-size: .76rem; text-transform: uppercase; letter-spacing: .08em; background: rgba(255,255,255,.045); }
+        th:last-child { color: var(--accent); }
+        td { color: var(--text-secondary); }
+        td:last-child { color: #d1fae5; }
+        tr:last-child td { border-bottom: 0; }
+
+        /* CONCLUSION / FOOTER */
+        .closing-panel { padding: clamp(2rem,5vw,4rem); text-align: center; border: 1px solid var(--border); border-radius: var(--radius-lg); background: linear-gradient(145deg,rgba(110,231,183,.07),rgba(167,139,250,.06)); }
+        .closing-panel h2 { margin-bottom: .8rem; }
+        .closing-panel p { margin: 0 auto; }
+        .closing-motto { margin-top: 1.7rem; color: var(--accent); font-size: clamp(1rem,2vw,1.3rem); font-weight: 750; letter-spacing: -.02em; }
+        footer { padding: 3.5rem 0; text-align: center; border-top: 1px solid var(--border); position: relative; z-index: 1; }
+        footer p { margin: 0 auto; font-size: .78rem; color: var(--text-secondary); }
+        footer p + p { margin-top: .45rem; font-family: var(--mono); font-size: .7rem; }
+        .gsap-fade { opacity: 0; transform: translateY(35px); }
+
+        @media (max-width: 800px) {
+            nav { padding: 1rem 1.2rem; }
+            .nav-links { gap: .85rem; }
+            .nav-links a { font-size: .72rem; }
+            .container { padding: 0 1.2rem; }
+            section { padding: 6rem 0; min-height: auto; }
+            .hero { min-height: 92vh; padding-top: 8.5rem; }
+            .issue-list { grid-template-columns: 1fr; }
+            .diagram-shell { padding: 1rem; }
+        }
+        @media (max-width: 560px) {
+            .nav-links { display: none; }
+            .hero-meta { gap: .45rem; }
+            .meta-chip { font-size: .7rem; }
+            .card-grid { grid-template-columns: 1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-layer" aria-hidden="true">
+        <div class="bg-base"></div><div class="bg-grid"></div>
+        <div class="bg-orb orb-1" id="orb1"></div><div class="bg-orb orb-2" id="orb2"></div><div class="bg-orb orb-3" id="orb3"></div>
+        <div class="bg-spotlight" id="spotlight"></div><div class="bg-noise"></div><div class="bg-vignette"></div>
+    </div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <nav id="nav">
+        <a href="#top" class="nav-brand">Quorum <span class="dot"></span></a>
+        <div class="nav-links">
+            <a href="#overview">Overview</a>
+            <a href="#existing">Existing FDD</a>
+            <a href="#proposed">Proposed FDD</a>
+            <a href="#comparison">Comparison</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero container" id="top">
+        <div class="gsap-fade">
+            <span class="hero-label">Weekly Progress 6 · OCC 10</span>
+            <h1>Functional <br><span class="gradient">Decomposition</span><br>Diagrams</h1>
+            <p class="hero-copy">Mapping the current manual group-formation process and decomposing the proposed Quorum system into clear, structured functions.</p>
+            <div class="hero-meta">
+                <span class="meta-chip"><strong>Course:</strong> WIA2006 SAD</span>
+                <span class="meta-chip"><strong>Faculty:</strong> FCSIT, UM</span>
+                <span class="meta-chip"><strong>Group:</strong> OCC 10</span>
+                <span class="meta-chip"><strong>Team:</strong> Quorum Labs</span>
+            </div>
+            <p style="font-size:.78rem;margin-top:1.1rem;">Lecturer: Dr. Muhamad Nur Firdaus bin Sahran</p>
+            <div class="scroll-cue"><span></span> SCROLL TO EXPLORE THE FDDs</div>
+        </div>
+    </header>
+
+    <!-- OVERVIEW -->
+    <section id="overview" class="container">
+        <div class="section-intro gsap-fade">
+            <span class="eyebrow">01 / Introduction</span>
+            <h2>What is an <span class="gradient">FDD?</span></h2>
+            <p>A Functional Decomposition Diagram (FDD) is a hierarchical model that breaks a system into its major functions and smaller sub-functions. It describes <strong style="color:var(--text-primary)">what the system does</strong>, rather than the sequence of activities or the technical steps used to implement it.</p>
+        </div>
+        <div class="card-grid gsap-fade">
+            <article class="card">
+                <div class="icon-mark">01</div>
+                <span class="card-tag">Root function</span>
+                <h3>The whole system</h3>
+                <p>The top-level node represents the overall system or business function being decomposed.</p>
+            </article>
+            <article class="card">
+                <div class="icon-mark">02</div>
+                <span class="card-tag">Main functions</span>
+                <h3>Major responsibilities</h3>
+                <p>The second level groups the system's major areas of responsibility into manageable functions.</p>
+            </article>
+            <article class="card">
+                <div class="icon-mark">03</div>
+                <span class="card-tag">Sub-functions</span>
+                <h3>Smaller functions</h3>
+                <p>Each main function is broken down into more specific functions that explain its responsibilities.</p>
+            </article>
+        </div>
+        <div class="callout gsap-fade"><strong>How to read the diagrams:</strong> Start at the root, move down to a main function, then read its child functions. The connecting lines show parent-child relationships, not data flow or process sequence.</div>
+    </section>
+
+    <!-- EXISTING SYSTEM CONTEXT -->
+    <section id="current-context" class="container">
+        <div class="section-intro gsap-fade">
+            <span class="eyebrow">02 / Current situation</span>
+            <h2>How students form groups <span class="gradient">today</span></h2>
+            <p>Before Quorum, students generally rely on informal communication and separate tools to find teammates, agree on group membership and coordinate coursework.</p>
+        </div>
+        <div class="card-grid gsap-fade">
+            <article class="card">
+                <span class="card-tag">Finding people</span>
+                <h3>Personal networks</h3>
+                <p>Students ask friends and classmates, search messaging groups or approach other students directly.</p>
+            </article>
+            <article class="card">
+                <span class="card-tag">Forming groups</span>
+                <h3>Informal agreement</h3>
+                <p>Students discuss project needs and agree on members. In some cases, lecturers assign groups.</p>
+            </article>
+            <article class="card">
+                <span class="card-tag">Working together</span>
+                <h3>Separate communication</h3>
+                <p>Members coordinate through messaging applications and may keep task information in personal spreadsheets.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- EXISTING FDD -->
+    <section id="existing" class="container">
+        <div class="section-intro gsap-fade">
+            <span class="eyebrow">03 / Existing system FDD</span>
+            <h2>The current <span class="gradient">FDD</span></h2>
+            <p>This diagram decomposes the current group-formation and collaboration process into four major functions and their supporting sub-functions.</p>
+        </div>
+        <div class="diagram-shell gsap-fade">
+            <div class="diagram-heading">
+                <h3>Existing System · Functional Hierarchy</h3>
+                <span class="diagram-note">ROOT → MAIN FUNCTIONS → SUB-FUNCTIONS</span>
+            </div>
+            <div class="diagram-scroll" role="region" aria-label="Scrollable existing FDD diagram" tabindex="0">
+                <div class="tree tree-four">
+                    <div class="node root-node"><span class="num">0.0</span>Current Group Formation and Collaboration</div>
+                    <ul>
+                        <li>
+                            <div class="node branch-node"><span class="num">1.0</span>Find Potential Teammates</div>
+                            <ul class="leaf-list">
+                                <li><div class="node leaf"><span class="num">1.1</span>Ask Friends or Classmates</div></li>
+                                <li><div class="node leaf"><span class="num">1.2</span>Search WhatsApp or Telegram Groups</div></li>
+                                <li><div class="node leaf"><span class="num">1.3</span>Approach Students Informally</div></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="node branch-node"><span class="num">2.0</span>Form Project Groups</div>
+                            <ul class="leaf-list">
+                                <li><div class="node leaf"><span class="num">2.1</span>Discuss Course or Project Needs</div></li>
+                                <li><div class="node leaf"><span class="num">2.2</span>Agree on Group Members</div></li>
+                                <li><div class="node leaf"><span class="num">2.3</span>Receive Lecturer's Group Assignment</div></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="node branch-node"><span class="num">3.0</span>Coordinate Group Work</div>
+                            <ul class="leaf-list">
+                                <li><div class="node leaf"><span class="num">3.1</span>Communicate Through Messaging Apps</div></li>
+                                <li><div class="node leaf"><span class="num">3.2</span>Share Preferences and Availability</div></li>
+                                <li><div class="node leaf"><span class="num">3.3</span>Track Tasks in Personal Spreadsheets</div></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="node branch-node"><span class="num">4.0</span>Handle Contribution Feedback</div>
+                            <ul class="leaf-list">
+                                <li><div class="node leaf"><span class="num">4.1</span>Discuss Contributions Informally</div></li>
+                                <li><div class="node leaf"><span class="num">4.2</span>Raise Contribution Concerns When Necessary</div></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="diagram-legend">
+                <span class="legend-item"><i class="legend-dot"></i> Root function</span>
+                <span class="legend-item"><i class="legend-dot branch"></i> Main function</span>
+                <span class="legend-item"><i class="legend-dot leaf"></i> Sub-function</span>
+            </div>
+            <p class="diagram-tip"><strong>Interpretation:</strong> The existing process depends on students' personal networks and separate tools. It has no single platform coordinating all these functions.</p>
+        </div>
+    </section>
+
+    <!-- LIMITATIONS -->
+    <section id="limitations" class="container">
+        <div class="section-intro gsap-fade">
+            <span class="eyebrow">04 / Problems identified</span>
+            <h2>Where the current process <span class="gradient">falls short</span></h2>
+            <p>The existing functions reveal several gaps that the proposed system is intended to address.</p>
+        </div>
+        <div class="issue-list gsap-fade">
+            <article class="issue"><div class="issue-icon">01</div><div><h3>Difficulty finding suitable teammates</h3><p>Students with smaller social networks may struggle to discover potential collaborators.</p></div></article>
+            <article class="issue"><div class="issue-icon">02</div><div><h3>Dependence on personal connections</h3><p>Finding a group can depend more on who students know than on relevant skills.</p></div></article>
+            <article class="issue"><div class="issue-icon">03</div><div><h3>Fragmented information</h3><p>Group details and coordination records are spread across chats and personal spreadsheets.</p></div></article>
+            <article class="issue"><div class="issue-icon">04</div><div><h3>No central team verification</h3><p>There is no shared platform confirming all members of a project team.</p></div></article>
+            <article class="issue"><div class="issue-icon">05</div><div><h3>Informal contribution feedback</h3><p>Contribution concerns may be discussed, but are not systematically recorded.</p></div></article>
+            <article class="issue"><div class="issue-icon">06</div><div><h3>No portable collaboration history</h3><p>Students lack a consistent record of their previous teamwork and peer feedback.</p></div></article>
+        </div>
+    </section>
+
+    <!-- PROPOSED OVERVIEW -->
+    <section id="solution" class="container">
+        <div class="section-intro gsap-fade">
+            <span class="eyebrow">05 / Proposed system</span>
+            <h2>Introducing <span class="gradient">Quorum</span></h2>
+            <p>Quorum brings key group-formation and peer-reputation functions into one web-based platform, organised around three pillars.</p>
+        </div>
+        <div class="card-grid gsap-fade">
+            <article class="card pillar">
+                <div class="icon-mark">F</div>
+                <span class="card-tag">Pillar 01 · Find</span>
+                <h3>Discover teammates</h3>
+                <p>Students create profiles, list skills and availability, browse other profiles, filter potential teammates and send invitations.</p>
+            </article>
+            <article class="card pillar verify">
+                <div class="icon-mark">V</div>
+                <span class="card-tag">Pillar 02 · Verify</span>
+                <h3>Confirm team membership</h3>
+                <p>Students create a project team, invite members and confirm membership. The team becomes verified only after all members confirm.</p>
+            </article>
+            <article class="card pillar rate">
+                <div class="icon-mark">R</div>
+                <span class="card-tag">Pillar 03 · Rate</span>
+                <h3>Build collaboration history</h3>
+                <p>After project completion, verified teammates submit double-blind ratings that contribute to each student's Collaboration Score.</p>
+            </article>
+        </div>
+        <div class="callout gsap-fade"><strong>Quorum's rating dimensions:</strong>
+            <div class="tag-row">
+                <span class="tag">Contribution</span><span class="tag">Reliability</span><span class="tag">Communication</span><span class="tag">Quality of Work</span><span class="tag">Teamwork</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROPOSED FDD -->
+    <section id="proposed" class="container">
+        <div class="section-intro gsap-fade">
+            <span class="eyebrow">06 / Proposed system FDD</span>
+            <h2>The Quorum <span class="gradient">FDD</span></h2>
+            <p>The proposed FDD decomposes Quorum into six major functions. Each branch represents a responsibility provided by the platform.</p>
+        </div>
+        <div class="diagram-shell gsap-fade">
+            <div class="diagram-heading">
+                <h3>Proposed Quorum System · Functional Hierarchy</h3>
+                <span class="diagram-note">6 MAIN FUNCTIONS · 25 SUB-FUNCTIONS</span>
+            </div>
+            <div class="diagram-scroll" role="region" aria-label="Scrollable proposed FDD diagram" tabindex="0">
+                <div class="tree tree-six">
+                    <div class="node root-node"><span class="num">0.0</span>Quorum: Team Formation and Peer Reputation System</div>
+                    <ul>
+                        <li>
+                            <div class="node branch-node"><span class="num">1.0</span>Manage Student Profiles</div>
+                            <ul class="leaf-list">
+                                <li><div class="node leaf"><span class="num">1.1</span>Register and Sign In</div></li>
+                                <li><div class="node leaf"><span class="num">1.2</span>Manage Student Information</div></li>
+                                <li><div class="node leaf"><span class="num">1.3</span>Add Skills and Portfolio Links</div></li>
+                                <li><div class="node leaf"><span class="num">1.4</span>Manage Availability</div></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="node branch-node"><span class="num">2.0</span>Discover Teammates</div>
+                            <ul class="leaf-list">
+                                <li><div class="node leaf"><span class="num">2.1</span>Browse Student Profiles</div></li>
+                                <li><div class="node leaf"><span class="num">2.2</span>Search and Filter Students</div></li>
+                                <li><div class="node leaf"><span class="num">2.3</span>View Collaboration Scores</div></li>
+                                <li><div class="node leaf"><span class="num">2.4</span>Send Team Invitations</div></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="node branch-node"><span class="num">3.0</span>Manage Team Formation and Verification</div>
+                            <ul class="leaf-list">
+                                <li><div class="node leaf"><span class="num">3.1</span>Create Project Team</div></li>
+                                <li><div class="node leaf"><span class="num">3.2</span>Invite Team Members</div></li>
+                                <li><div class="node leaf"><span class="num">3.3</span>Accept or Reject Invitations</div></li>
+                                <li><div class="node leaf"><span class="num">3.4</span>Confirm Team Membership</div></li>
+                                <li><div class="node leaf"><span class="num">3.5</span>Verify Team Membership</div></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="node branch-node"><span class="num">4.0</span>Manage Peer Ratings</div>
+                            <ul class="leaf-list">
+                                <li><div class="node leaf"><span class="num">4.1</span>Open Rating After Project Completion</div></li>
+                                <li><div class="node leaf"><span class="num">4.2</span>Submit Peer Ratings</div></li>
+                                <li><div class="node leaf"><span class="num">4.3</span>Rate Five Collaboration Dimensions</div></li>
+                                <li><div class="node leaf"><span class="num">4.4</span>Enforce Double-Blind Rating</div></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="node branch-node"><span class="num">5.0</span>Manage Collaboration Reputation</div>
+                            <ul class="leaf-list">
+                                <li><div class="node leaf"><span class="num">5.1</span>Calculate Collaboration Score</div></li>
+                                <li><div class="node leaf"><span class="num">5.2</span>Update Student Reputation</div></li>
+                                <li><div class="node leaf"><span class="num">5.3</span>Display Verified Team History</div></li>
+                                <li><div class="node leaf"><span class="num">5.4</span>Display Collaboration Score</div></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="node branch-node"><span class="num">6.0</span>Manage Administrative Functions</div>
+                            <ul class="leaf-list">
+                                <li><div class="node leaf"><span class="num">6.1</span>View Team Rosters</div></li>
+                                <li><div class="node leaf"><span class="num">6.2</span>Monitor Rating Anomalies</div></li>
+                                <li><div class="node leaf"><span class="num">6.3</span>Export Collaboration Reports</div></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="diagram-legend">
+                <span class="legend-item"><i class="legend-dot"></i> Root function</span>
+                <span class="legend-item"><i class="legend-dot branch"></i> Main function</span>
+                <span class="legend-item"><i class="legend-dot leaf"></i> Sub-function</span>
+            </div>
+            <p class="diagram-tip"><strong>Diagram note:</strong> The proposed FDD shows the functional scope of Quorum. It does not describe database tables, SQL statements, technical architecture or the order in which users complete tasks.</p>
+        </div>
+    </section>
+
+    <!-- COMPARISON -->
+    <section id="comparison" class="container">
+        <div class="section-intro gsap-fade">
+            <span class="eyebrow">07 / System comparison</span>
+            <h2>Existing vs <span class="gradient">Proposed</span></h2>
+            <p>The proposed Quorum functions are designed to address the limitations identified in the existing group-formation process.</p>
+        </div>
+        <div class="comparison-wrap gsap-fade">
+            <table>
+                <thead><tr><th>Existing system</th><th>Proposed Quorum system</th></tr></thead>
+                <tbody>
+                    <tr><td>Find teammates informally through friends and chats</td><td>Discover teammates through profiles and search filters</td></tr>
+                    <tr><td>Agree on group members manually</td><td>Create teams and send invitations</td></tr>
+                    <tr><td>No central team verification</td><td>Confirm membership with all team members</td></tr>
+                    <tr><td>Use separate messaging apps and spreadsheets</td><td>Centralise key team formation and verification functions</td></tr>
+                    <tr><td>Discuss contributions informally</td><td>Submit structured double-blind peer ratings</td></tr>
+                    <tr><td>No portable collaboration history</td><td>Display verified team history and Collaboration Score</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="callout gsap-fade"><strong>Key takeaway:</strong> The proposed FDD translates the problems in the existing process into specific system functions: discover, form, verify, rate and maintain collaboration reputation.</div>
+    </section>
+
+    <!-- CONCLUSION -->
+    <section id="conclusion" class="container">
+        <div class="closing-panel gsap-fade">
+            <span class="eyebrow">08 / Conclusion</span>
+            <h2>From informal coordination<br>to a <span class="gradient">structured platform</span></h2>
+            <p>The existing FDD documents how students currently find teammates, form groups, coordinate work and discuss contributions. The proposed FDD defines how Quorum will support these needs through organised student profiles, teammate discovery, team verification, peer ratings and collaboration reputation.</p>
+            <div class="closing-motto">Quorum — Find. Verify. Rate.</div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p><strong style="color:var(--text-primary)">Quorum Labs (OCC 10)</strong> — WIA2006 Systems Analysis, Modelling and Design</p>
+            <p>Faculty of Computer Science and Information Technology · Universiti Malaya</p>
+            <p>Lecturer: Dr. Muhamad Nur Firdaus bin Sahran</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script>
+        (function () {
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const nav = document.getElementById('nav');
+            const progress = document.getElementById('scrollProgress');
+            const spotlight = document.getElementById('spotlight');
+
+            document.addEventListener('mousemove', (event) => {
+                if (!reduceMotion && spotlight) {
+                    spotlight.style.left = event.clientX + 'px';
+                    spotlight.style.top = event.clientY + 'px';
+                }
+            });
+
+            function updateScrollUI() {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const percentage = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+                progress.style.width = percentage + '%';
+                nav.classList.toggle('scrolled', scrollTop > 50);
+            }
+            window.addEventListener('scroll', updateScrollUI, { passive: true });
+            updateScrollUI();
+
+            document.querySelectorAll('.card, .issue').forEach((element) => {
+                element.addEventListener('mousemove', (event) => {
+                    const rect = element.getBoundingClientRect();
+                    element.style.setProperty('--mx', (event.clientX - rect.left) + 'px');
+                    element.style.setProperty('--my', (event.clientY - rect.top) + 'px');
+                });
+            });
+
+            if (window.gsap && !reduceMotion) {
+                if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+                gsap.to('#orb1', { x: 120, y: 80, duration: 12, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+                gsap.to('#orb2', { x: -150, y: 100, duration: 15, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+                gsap.to('#orb3', { x: 100, y: -120, duration: 18, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+                gsap.to('.hero .gsap-fade', { opacity: 1, y: 0, duration: 1.15, ease: 'power3.out', delay: .2 });
+                document.querySelectorAll('section:not(.hero), header:not(.hero)').forEach((section) => {
+                    const elements = section.querySelectorAll('.gsap-fade');
+                    if (!elements.length) return;
+                    gsap.to(elements, {
+                        opacity: 1, y: 0, duration: .85, stagger: .12, ease: 'power3.out',
+                        scrollTrigger: { trigger: section, start: 'top 82%', toggleActions: 'play none none reverse' }
+                    });
+                });
+                gsap.to('.bg-grid', { y: -100, ease: 'none', scrollTrigger: { trigger: 'body', start: 'top top', end: 'bottom bottom', scrub: 1 } });
+            } else {
+                document.querySelectorAll('.gsap-fade').forEach((element) => {
+                    element.style.opacity = '1';
+                    element.style.transform = 'none';
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
