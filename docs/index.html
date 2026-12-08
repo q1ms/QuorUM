@@ -44,7 +44,7 @@
         .bg-layer { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
         .bg-base {
             position: absolute; inset: 0;
-            background: 
+            background:
                 radial-gradient(ellipse 80% 50% at 50% -20%, rgba(110, 231, 183, 0.08), transparent),
                 radial-gradient(ellipse 60% 40% at 100% 50%, rgba(167, 139, 250, 0.06), transparent),
                 radial-gradient(ellipse 60% 40% at 0% 80%, rgba(96, 165, 250, 0.05), transparent);
@@ -76,7 +76,6 @@
         }
 
         .header { text-align: center; margin-bottom: 4rem; }
-        
         .hero-label {
             display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; font-weight: 600; color: var(--accent);
             text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 1.5rem; padding: 0.5rem 1rem;
@@ -179,6 +178,15 @@
         .footer strong { color: var(--text-primary); }
 
         .gsap-fade { opacity: 0; transform: translateY(30px); }
+
+        @media (max-width: 640px) {
+            .container { padding: 2rem 1.25rem; }
+            .header { margin-bottom: 2.5rem; }
+            .week-grid { grid-template-columns: 1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        }
     </style>
 </head>
 <body>
@@ -203,7 +211,7 @@
 
         <!-- WEEK GRID -->
         <div class="week-grid">
-            
+
             <!-- WEEK 1 -->
             <a href="./weekly-progress/week-01/week1.html" class="week-card gsap-fade">
                 <span class="week-num">WEEK 01</span>
@@ -220,7 +228,7 @@
                 <div class="arrow">View Presentation →</div>
             </a>
 
-            <!-- WEEK 3 (UPDATED: Active Link) -->
+            <!-- WEEK 3 -->
             <a href="./weekly-progress/week-03/week3.html" class="week-card gsap-fade">
                 <span class="week-num">WEEK 03</span>
                 <h2>Information Systems Planning</h2>
@@ -228,12 +236,20 @@
                 <div class="arrow">View Presentation →</div>
             </a>
 
-            <!-- WEEK 4 (UPDATED: Shifted to Fact Finding) -->
+            <!-- WEEK 4 -->
             <div class="week-card coming-soon gsap-fade">
                 <span class="week-num">WEEK 04</span>
                 <h2>Fact Finding & Analysis</h2>
                 <p>Interviews, as-is system analysis, and the Functional Decomposition Diagram (FDD).</p>
             </div>
+
+            <!-- WEEK 6: ACTIVE LINK -->
+            <a href="./weekly-progress/week-06/week6.html" class="week-card gsap-fade" aria-label="Open Weekly Progress 6: Existing and Proposed FDD">
+                <span class="week-num">WEEK 06</span>
+                <h2>Existing & Proposed FDD</h2>
+                <p>Documenting the current group formation process and decomposing the proposed Quorum system into functions.</p>
+                <div class="arrow">View Presentation →</div>
+            </a>
 
         </div>
 
@@ -247,18 +263,25 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script>
         // Orb Animations
-        gsap.to('#orb1', { x: 100, y: 50, duration: 10, repeat: -1, yoyo: true, ease: "sine.inOut" });
-        gsap.to('#orb2', { x: -100, y: -50, duration: 14, repeat: -1, yoyo: true, ease: "sine.inOut" });
+        if (window.gsap) {
+            gsap.to('#orb1', { x: 100, y: 50, duration: 10, repeat: -1, yoyo: true, ease: "sine.inOut" });
+            gsap.to('#orb2', { x: -100, y: -50, duration: 14, repeat: -1, yoyo: true, ease: "sine.inOut" });
 
-        // Staggered Entrance
-        gsap.to(".gsap-fade", {
-            opacity: 1,
-            y: 0,
-            duration: 1,
-            stagger: 0.1,
-            ease: "power3.out",
-            delay: 0.2
-        });
+            // Staggered Entrance
+            gsap.to(".gsap-fade", {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                stagger: 0.1,
+                ease: "power3.out",
+                delay: 0.2
+            });
+        } else {
+            document.querySelectorAll('.gsap-fade').forEach(element => {
+                element.style.opacity = '1';
+                element.style.transform = 'none';
+            });
+        }
 
         // Card Mouse Spotlight
         document.querySelectorAll('.week-card:not(.coming-soon)').forEach(card => {
