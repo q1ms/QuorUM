@@ -96,10 +96,10 @@
     .diagram-tools { display: flex; align-items: center; gap: .45rem; }
     .tool-btn { border: 1px solid var(--border); background: rgba(255,255,255,.035); color: var(--text-secondary); padding: .42rem .65rem; border-radius: 8px; font: 600 .75rem var(--font); cursor: pointer; transition: .2s; }
     .tool-btn:hover { color: var(--accent); border-color: rgba(110,231,183,.35); }
-    .diagram-scroll { overflow: auto; padding: 1.1rem; scrollbar-color: rgba(110,231,183,.35) rgba(255,255,255,.04); }
-    .diagram-scroll svg { display: block; max-width: none; height: auto; margin: 0 auto; }
-    .context-svg { width: 100%; min-width: 850px; }
-    .dfd-svg { width: 100%; min-width: 1050px; }
+    .diagram-scroll { overflow: auto; max-width: 100%; padding: 1.1rem; scrollbar-color: rgba(110,231,183,.35) rgba(255,255,255,.04); }
+    .diagram-scroll svg { display: block; max-width: none; height: auto; margin: 0; }
+    .context-svg { width: 100%; min-width: 1240px; }
+    .dfd-svg { width: 100%; min-width: 1320px; }
     .diagram-caption { padding: .85rem 1.2rem 1.05rem; border-top: 1px solid var(--border); font-size: .78rem; color: var(--muted); }
     .diagram-legend { display: flex; flex-wrap: wrap; gap: 1rem; padding: 0 1.2rem 1rem; color: var(--text-secondary); font-size: .75rem; }
     .legend-item { display: inline-flex; align-items: center; gap: .45rem; }
@@ -240,48 +240,78 @@
           <div class="diagram-tools"><button class="tool-btn" data-zoom="out" data-target="contextSvg">−</button><button class="tool-btn" data-zoom="reset" data-target="contextSvg">Reset</button><button class="tool-btn" data-zoom="in" data-target="contextSvg">+</button></div>
         </div>
         <div class="diagram-scroll" id="contextScroll">
-          <svg id="contextSvg" class="context-svg zoomable" viewBox="0 0 1500 690" role="img" aria-label="Context diagram showing Student and Administrator Coordinator interacting with the Quorum system">
-            <defs>
-              <marker id="ctxArrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#6ee7b7"/></marker>
-              <marker id="ctxArrowPurple" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#a78bfa"/></marker>
-              <filter id="ctxGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-            </defs>
-            <rect x="24" y="24" width="1452" height="642" rx="22" fill="rgba(255,255,255,.012)" stroke="rgba(255,255,255,.055)" stroke-dasharray="5 8"/>
-            <!-- Student entity -->
-            <rect x="65" y="258" width="280" height="166" rx="12" fill="#101923" stroke="#60a5fa" stroke-width="2"/>
-            <text x="205" y="326" text-anchor="middle" fill="#93c5fd" font-family="Inter, sans-serif" font-size="19" font-weight="800">STUDENT</text>
-            <text x="205" y="355" text-anchor="middle" fill="#a1a1aa" font-family="Inter, sans-serif" font-size="13">External Entity</text>
-            <text x="205" y="382" text-anchor="middle" fill="#71717a" font-family="JetBrains Mono, monospace" font-size="11">E1</text>
-            <!-- Central process -->
-            <circle cx="755" cy="341" r="182" fill="#10211f" stroke="#6ee7b7" stroke-width="2.7" filter="url(#ctxGlow)"/>
-            <text x="755" y="280" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600">PROCESS 0</text>
-            <text x="755" y="326" text-anchor="middle" fill="#f4f4f5" font-family="Inter, sans-serif" font-size="23" font-weight="800">QUORUM</text>
-            <text x="755" y="359" text-anchor="middle" fill="#e4e4e7" font-family="Inter, sans-serif" font-size="15" font-weight="600">Team Formation &amp;</text>
-            <text x="755" y="382" text-anchor="middle" fill="#e4e4e7" font-family="Inter, sans-serif" font-size="15" font-weight="600">Peer Reputation System</text>
-            <!-- Admin entity -->
-            <rect x="1155" y="258" width="280" height="166" rx="12" fill="#181326" stroke="#a78bfa" stroke-width="2"/>
-            <text x="1295" y="321" text-anchor="middle" fill="#c4b5fd" font-family="Inter, sans-serif" font-size="17" font-weight="800">ADMINISTRATOR /</text>
-            <text x="1295" y="346" text-anchor="middle" fill="#c4b5fd" font-family="Inter, sans-serif" font-size="17" font-weight="800">COORDINATOR</text>
-            <text x="1295" y="379" text-anchor="middle" fill="#a1a1aa" font-family="Inter, sans-serif" font-size="13">External Entity · E2</text>
-            <!-- Student high-level flows -->
-            <path d="M345 293 C430 293 475 236 580 236" fill="none" stroke="#6ee7b7" stroke-width="2.2" marker-end="url(#ctxArrow)"/>
-            <text x="455" y="216" text-anchor="middle" fill="#a7f3d0" font-family="Inter, sans-serif" font-size="12" font-weight="600">Account, profile, search,</text>
-            <text x="455" y="233" text-anchor="middle" fill="#a7f3d0" font-family="Inter, sans-serif" font-size="12" font-weight="600">team and rating data</text>
-            <path d="M580 448 C475 448 430 390 345 390" fill="none" stroke="#a78bfa" stroke-width="2.2" marker-end="url(#ctxArrowPurple)"/>
-            <text x="455" y="473" text-anchor="middle" fill="#c4b5fd" font-family="Inter, sans-serif" font-size="12" font-weight="600">Profiles, search results,</text>
-            <text x="455" y="490" text-anchor="middle" fill="#c4b5fd" font-family="Inter, sans-serif" font-size="12" font-weight="600">team status and reputation</text>
-            <!-- Admin flows -->
-            <path d="M1155 298 C1065 298 1040 244 930 244" fill="none" stroke="#a78bfa" stroke-width="2.2" marker-end="url(#ctxArrowPurple)"/>
-            <text x="1045" y="218" text-anchor="middle" fill="#c4b5fd" font-family="Inter, sans-serif" font-size="12" font-weight="600">Monitoring and report requests</text>
-            <path d="M930 436 C1040 436 1065 390 1155 390" fill="none" stroke="#6ee7b7" stroke-width="2.2" marker-end="url(#ctxArrow)"/>
-            <text x="1045" y="469" text-anchor="middle" fill="#a7f3d0" font-family="Inter, sans-serif" font-size="12" font-weight="600">Team rosters, anomaly alerts</text>
-            <text x="1045" y="486" text-anchor="middle" fill="#a7f3d0" font-family="Inter, sans-serif" font-size="12" font-weight="600">and collaboration reports</text>
-            <text x="755" y="594" text-anchor="middle" fill="#71717a" font-family="JetBrains Mono, monospace" font-size="11">SYSTEM BOUNDARY: QUORUM</text>
-            <text x="755" y="625" text-anchor="middle" fill="#52525b" font-family="Inter, sans-serif" font-size="11">One process · Two external entities · No internal data stores shown</text>
-          </svg>
+          <svg id="contextSvg" class="context-svg zoomable" viewBox="0 0 1500 650" preserveAspectRatio="xMinYMin meet" role="img" aria-label="Context diagram showing the Student and Administrator or Coordinator exchanging data with the Quorum system">
+  <defs>
+    <marker id="ctxArrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6ee7b7"/></marker>
+    <marker id="ctxArrowPurple" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#a78bfa"/></marker>
+    <filter id="ctxGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <style>
+      .ctx-frame { fill:rgba(255,255,255,.012); stroke:rgba(255,255,255,.09); stroke-width:1.4; stroke-dasharray:6 8; }
+      .ctx-entity { fill:#101923; stroke:#60a5fa; stroke-width:2.2; }
+      .ctx-admin { fill:#181326; stroke:#a78bfa; stroke-width:2.2; }
+      .ctx-entity-title { fill:#bfdbfe; font:800 19px Inter,sans-serif; text-anchor:middle; letter-spacing:.5px; }
+      .ctx-admin-title { fill:#c4b5fd; font:800 17px Inter,sans-serif; text-anchor:middle; }
+      .ctx-sub { fill:#a1a1aa; font:12px Inter,sans-serif; text-anchor:middle; }
+      .ctx-id { fill:#71717a; font:11px 'JetBrains Mono',monospace; text-anchor:middle; }
+      .ctx-process-id { fill:#6ee7b7; font:600 15px 'JetBrains Mono',monospace; text-anchor:middle; }
+      .ctx-process-title { fill:#f4f4f5; font:800 24px Inter,sans-serif; text-anchor:middle; }
+      .ctx-process-desc { fill:#e4e4e7; font:600 15px Inter,sans-serif; text-anchor:middle; }
+      .ctx-flow-in { fill:none; stroke:#6ee7b7; stroke-width:2.7; marker-end:url(#ctxArrowGreen); }
+      .ctx-flow-out { fill:none; stroke:#a78bfa; stroke-width:2.7; marker-end:url(#ctxArrowPurple); }
+      .ctx-label-bg { fill:#0b1118; stroke:rgba(255,255,255,.1); stroke-width:1; }
+      .ctx-label-in { fill:#a7f3d0; font:600 12.5px Inter,sans-serif; text-anchor:middle; }
+      .ctx-label-out { fill:#c4b5fd; font:600 12.5px Inter,sans-serif; text-anchor:middle; }
+      .ctx-foot { fill:#71717a; font:11px 'JetBrains Mono',monospace; text-anchor:middle; letter-spacing:.5px; }
+    </style>
+  </defs>
+  <rect class="ctx-frame" x="22" y="22" width="1456" height="606" rx="22"/>
+  <text x="750" y="58" class="ctx-foot">SYSTEM CONTEXT · EXTERNAL DATA EXCHANGE</text>
+
+  <!-- External entity E1 -->
+  <rect class="ctx-entity" x="60" y="258" width="250" height="150" rx="12"/>
+  <text class="ctx-entity-title" x="185" y="318">STUDENT</text>
+  <text class="ctx-sub" x="185" y="348">External Entity</text>
+  <text class="ctx-id" x="185" y="377">E1</text>
+
+  <!-- Single system process -->
+  <circle cx="750" cy="333" r="165" fill="#10211f" stroke="#6ee7b7" stroke-width="2.8" filter="url(#ctxGlow)"/>
+  <text class="ctx-process-id" x="750" y="274">PROCESS 0</text>
+  <text class="ctx-process-title" x="750" y="321">QUORUM</text>
+  <text class="ctx-process-desc" x="750" y="354">Student Team Formation &amp;</text>
+  <text class="ctx-process-desc" x="750" y="378">Peer Reputation System</text>
+
+  <!-- External entity E2 -->
+  <rect class="ctx-admin" x="1190" y="258" width="250" height="150" rx="12"/>
+  <text class="ctx-admin-title" x="1315" y="311">ADMINISTRATOR /</text>
+  <text class="ctx-admin-title" x="1315" y="336">COORDINATOR</text>
+  <text class="ctx-sub" x="1315" y="367">External Entity</text>
+  <text class="ctx-id" x="1315" y="389">E2</text>
+
+  <!-- Student to Quorum -->
+  <path class="ctx-flow-in" d="M310 292 C405 220 480 205 615 238"/>
+  <rect class="ctx-label-bg" x="345" y="112" width="235" height="82" rx="10"/>
+  <text class="ctx-label-in" x="462" y="137"><tspan x="462">Account credentials and profile data</tspan><tspan x="462" dy="17">Search criteria and team actions</tspan><tspan x="462" dy="17">Peer ratings and completion data</tspan></text>
+
+  <!-- Quorum to Student -->
+  <path class="ctx-flow-out" d="M615 428 C480 475 405 468 310 383"/>
+  <rect class="ctx-label-bg" x="345" y="476" width="235" height="104" rx="10"/>
+  <text class="ctx-label-out" x="462" y="498"><tspan x="462">Account and profile status</tspan><tspan x="462" dy="17">Search results and team verification</tspan><tspan x="462" dy="17">Rating submission confirmation</tspan><tspan x="462" dy="17">Collaboration scores and history</tspan></text>
+
+  <!-- Administrator / Coordinator to Quorum -->
+  <path class="ctx-flow-out" d="M1190 292 C1095 220 1020 205 885 238"/>
+  <rect class="ctx-label-bg" x="920" y="112" width="235" height="82" rx="10"/>
+  <text class="ctx-label-out" x="1037" y="145"><tspan x="1037">Monitoring requests</tspan><tspan x="1037" dy="18">and report requests</tspan></text>
+
+  <!-- Quorum to Administrator / Coordinator -->
+  <path class="ctx-flow-in" d="M885 428 C1020 475 1095 468 1190 383"/>
+  <rect class="ctx-label-bg" x="920" y="486" width="235" height="82" rx="10"/>
+  <text class="ctx-label-in" x="1037" y="511"><tspan x="1037">Verified team rosters</tspan><tspan x="1037" dy="17">Rating anomaly alerts</tspan><tspan x="1037" dy="17">and collaboration reports</tspan></text>
+
+  <text class="ctx-foot" x="750" y="594">ONE PROCESS · TWO EXTERNAL ENTITIES · NO INTERNAL DATA STORES IN THE CONTEXT DIAGRAM</text>
+</svg>
         </div>
         <div class="diagram-legend"><span class="legend-item"><span class="legend-shape"></span> External entity</span><span class="legend-item"><span class="legend-circle"></span> System process</span><span class="legend-item">→ Data flow</span></div>
-        <div class="diagram-caption">Figure 1. Context Diagram for the proposed Quorum system. Related information is grouped into high-level data-flow labels for readability.</div>
+        <div class="diagram-caption">Figure 1. Context Diagram for the proposed Quorum system. One process represents the entire system, with internal data stores excluded.</div>
       </div>
       <div class="flow-grid reveal">
         <div class="flow-panel"><h3><span class="flow-dot"></span> Student → Quorum</h3><ul><li>Registration, login and profile information</li><li>Search and filter criteria</li><li>Team creation, invitations and membership responses</li><li>Peer ratings and project completion information</li><li>Profile, score and history requests</li></ul></div>
@@ -309,121 +339,193 @@
           <div class="diagram-tools"><button class="tool-btn" data-zoom="out" data-target="dfdSvg">−</button><button class="tool-btn" data-zoom="reset" data-target="dfdSvg">Reset</button><button class="tool-btn" data-zoom="in" data-target="dfdSvg">+</button></div>
         </div>
         <div class="diagram-scroll" id="dfdScroll">
-          <svg id="dfdSvg" class="dfd-svg zoomable" viewBox="0 0 2040 1570" role="img" aria-label="DFD Level 0 showing six Quorum processes, four data stores and Student and Administrator external entities">
-            <defs>
-              <marker id="dfdArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6ee7b7"/></marker>
-              <marker id="dfdArrowPurple" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#a78bfa"/></marker>
-              <marker id="dfdArrowBlue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#60a5fa"/></marker>
-              <style>
-                .lane { fill:rgba(255,255,255,.018); stroke:rgba(255,255,255,.07); stroke-width:1; }
-                .lane-title { fill:#71717a; font:600 11px 'JetBrains Mono',monospace; letter-spacing:1px; }
-                .entity { fill:#101923; stroke:#60a5fa; stroke-width:1.8; }
-                .entity.admin { fill:#181326; stroke:#a78bfa; }
-                .entity-text { fill:#bfdbfe; font:700 13px Inter,sans-serif; text-anchor:middle; }
-                .entity-sub { fill:#71717a; font:10px 'JetBrains Mono',monospace; text-anchor:middle; }
-                .process { fill:#10211f; stroke:#6ee7b7; stroke-width:2; }
-                .process-id { fill:#6ee7b7; font:600 12px 'JetBrains Mono',monospace; text-anchor:middle; }
-                .process-name { fill:#f4f4f5; font:700 14px Inter,sans-serif; text-anchor:middle; }
-                .store-line { stroke:#a78bfa; stroke-width:2; }
-                .store-id { fill:#c4b5fd; font:600 11px 'JetBrains Mono',monospace; }
-                .store-name { fill:#e4e4e7; font:600 12px Inter,sans-serif; }
-                .flow-in { fill:none; stroke:#6ee7b7; stroke-width:1.8; marker-end:url(#dfdArrow); }
-                .flow-out { fill:none; stroke:#a78bfa; stroke-width:1.8; marker-end:url(#dfdArrowPurple); }
-                .flow-data { fill:none; stroke:#60a5fa; stroke-width:1.6; marker-end:url(#dfdArrowBlue); }
-                .flow-label { fill:#a1a1aa; font:10.5px Inter,sans-serif; }
-                .flow-label-green { fill:#a7f3d0; font:10.5px Inter,sans-serif; }
-                .flow-label-purple { fill:#c4b5fd; font:10.5px Inter,sans-serif; }
-                .flow-label-blue { fill:#bfdbfe; font:10.5px Inter,sans-serif; }
-              </style>
-            </defs>
-            <rect x="18" y="18" width="2004" height="1534" rx="20" fill="rgba(255,255,255,.008)" stroke="rgba(255,255,255,.05)" stroke-dasharray="5 8"/>
-            <text x="38" y="49" class="lane-title">PROCESS LANES · REPEATED ENTITY / DATA-STORE SYMBOLS REPRESENT THE SAME LOGICAL ENTITY OR STORE</text>
-
-            <!-- Lane 1: Process 1.0 -->
-            <rect class="lane" x="32" y="72" width="1976" height="205" rx="14"/>
-            <text x="52" y="98" class="lane-title">01 · PROFILE MANAGEMENT</text>
-            <rect class="entity" x="65" y="137" width="190" height="78" rx="7"/>
-            <text class="entity-text" x="160" y="171">STUDENT</text><text class="entity-sub" x="160" y="192">E1 · external entity</text>
-            <path class="flow-in" d="M255 158 H485"/><text class="flow-label-green" x="370" y="145" text-anchor="middle">Registration, login and profile details</text>
-            <path class="flow-out" d="M485 194 H255"/><text class="flow-label-purple" x="370" y="211" text-anchor="middle">Account and profile status</text>
-            <circle class="process" cx="590" cy="176" r="68"/><text class="process-id" x="590" y="162">1.0</text><text class="process-name" x="590" y="184">Manage Student</text><text class="process-name" x="590" y="203">Profiles</text>
-            <path class="flow-in" d="M658 158 H1050"/><text class="flow-label-green" x="850" y="145" text-anchor="middle">Save / update profile</text>
-            <path class="flow-data" d="M1050 194 H658"/><text class="flow-label-blue" x="850" y="211" text-anchor="middle">Stored profile information</text>
-            <line class="store-line" x1="1050" y1="147" x2="1050" y2="207"/><line class="store-line" x1="1050" y1="147" x2="1280" y2="147"/><line class="store-line" x1="1050" y1="207" x2="1280" y2="207"/><text class="store-id" x="1070" y="169">D1</text><text class="store-name" x="1100" y="169">Student Profiles</text>
-
-            <!-- Lane 2: Process 2.0 -->
-            <rect class="lane" x="32" y="290" width="1976" height="205" rx="14"/>
-            <text x="52" y="316" class="lane-title">02 · TEAMMATE DISCOVERY</text>
-            <rect class="entity" x="65" y="355" width="190" height="78" rx="7"/>
-            <text class="entity-text" x="160" y="389">STUDENT</text><text class="entity-sub" x="160" y="410">E1 · same entity</text>
-            <path class="flow-in" d="M255 374 H485"/><text class="flow-label-green" x="370" y="361" text-anchor="middle">Search and filter criteria</text>
-            <path class="flow-out" d="M485 412 H255"/><text class="flow-label-purple" x="370" y="429" text-anchor="middle">Search results and student profiles</text>
-            <circle class="process" cx="590" cy="394" r="68"/><text class="process-id" x="590" y="380">2.0</text><text class="process-name" x="590" y="402">Discover</text><text class="process-name" x="590" y="421">Teammates</text>
-            <path class="flow-data" d="M1050 374 H658"/><text class="flow-label-blue" x="850" y="361" text-anchor="middle">Student profile information</text>
-            <line class="store-line" x1="1050" y1="363" x2="1050" y2="423"/><line class="store-line" x1="1050" y1="363" x2="1280" y2="363"/><line class="store-line" x1="1050" y1="423" x2="1280" y2="423"/><text class="store-id" x="1070" y="385">D1</text><text class="store-name" x="1100" y="385">Student Profiles</text>
-            <path class="flow-data" d="M1510 412 H658"/><text class="flow-label-blue" x="1090" y="447" text-anchor="middle">Collaboration scores and verified team history</text>
-            <line class="store-line" x1="1510" y1="363" x2="1510" y2="423"/><line class="store-line" x1="1510" y1="363" x2="1740" y2="363"/><line class="store-line" x1="1510" y1="423" x2="1740" y2="423"/><text class="store-id" x="1530" y="385">D4</text><text class="store-name" x="1560" y="385">Collaboration Scores &amp; History</text>
-
-            <!-- Lane 3: Process 3.0 -->
-            <rect class="lane" x="32" y="508" width="1976" height="205" rx="14"/>
-            <text x="52" y="534" class="lane-title">03 · TEAM FORMATION AND VERIFICATION</text>
-            <rect class="entity" x="65" y="573" width="190" height="78" rx="7"/><text class="entity-text" x="160" y="607">STUDENT</text><text class="entity-sub" x="160" y="628">E1 · same entity</text>
-            <path class="flow-in" d="M255 592 H485"/><text class="flow-label-green" x="370" y="579" text-anchor="middle">Team creation, invitations and membership responses</text>
-            <path class="flow-out" d="M485 630 H255"/><text class="flow-label-purple" x="370" y="647" text-anchor="middle">Invitation and verification status</text>
-            <circle class="process" cx="590" cy="612" r="68"/><text class="process-id" x="590" y="598">3.0</text><text class="process-name" x="590" y="620">Manage Team Formation</text><text class="process-name" x="590" y="639">&amp; Verification</text>
-            <path class="flow-data" d="M1050 592 H658"/><text class="flow-label-blue" x="850" y="579" text-anchor="middle">Student information</text>
-            <line class="store-line" x1="1050" y1="581" x2="1050" y2="641"/><line class="store-line" x1="1050" y1="581" x2="1280" y2="581"/><line class="store-line" x1="1050" y1="641" x2="1280" y2="641"/><text class="store-id" x="1070" y="603">D1</text><text class="store-name" x="1100" y="603">Student Profiles</text>
-            <path class="flow-data" d="M1510 592 H658"/><text class="flow-label-blue" x="1090" y="579" text-anchor="middle">Existing team and invitation records</text>
-            <path class="flow-in" d="M658 630 H1510"/><text class="flow-label-green" x="1090" y="647" text-anchor="middle">Updated team and invitation records</text>
-            <line class="store-line" x1="1510" y1="581" x2="1510" y2="641"/><line class="store-line" x1="1510" y1="581" x2="1740" y2="581"/><line class="store-line" x1="1510" y1="641" x2="1740" y2="641"/><text class="store-id" x="1530" y="603">D2</text><text class="store-name" x="1560" y="603">Team &amp; Invitation Records</text>
-
-            <!-- Lane 4: Process 4.0 -->
-            <rect class="lane" x="32" y="726" width="1976" height="205" rx="14"/>
-            <text x="52" y="752" class="lane-title">04 · PEER RATINGS</text>
-            <rect class="entity" x="65" y="791" width="190" height="78" rx="7"/><text class="entity-text" x="160" y="825">STUDENT</text><text class="entity-sub" x="160" y="846">E1 · same entity</text>
-            <path class="flow-in" d="M255 810 H485"/><text class="flow-label-green" x="370" y="797" text-anchor="middle">Peer ratings and project completion</text>
-            <path class="flow-out" d="M485 848 H255"/><text class="flow-label-purple" x="370" y="865" text-anchor="middle">Rating submission confirmation</text>
-            <circle class="process" cx="590" cy="830" r="68"/><text class="process-id" x="590" y="816">4.0</text><text class="process-name" x="590" y="838">Manage Peer</text><text class="process-name" x="590" y="857">Ratings</text>
-            <path class="flow-data" d="M1050 810 H658"/><text class="flow-label-blue" x="850" y="797" text-anchor="middle">Verified membership and project records</text>
-            <line class="store-line" x1="1050" y1="799" x2="1050" y2="859"/><line class="store-line" x1="1050" y1="799" x2="1280" y2="799"/><line class="store-line" x1="1050" y1="859" x2="1280" y2="859"/><text class="store-id" x="1070" y="821">D2</text><text class="store-name" x="1100" y="821">Team &amp; Invitation Records</text>
-            <path class="flow-data" d="M1510 810 H658"/><text class="flow-label-blue" x="1090" y="797" text-anchor="middle">Existing rating and submission records</text>
-            <path class="flow-in" d="M658 848 H1510"/><text class="flow-label-green" x="1090" y="865" text-anchor="middle">Validated peer rating records</text>
-            <line class="store-line" x1="1510" y1="799" x2="1510" y2="859"/><line class="store-line" x1="1510" y1="799" x2="1740" y2="799"/><line class="store-line" x1="1510" y1="859" x2="1740" y2="859"/><text class="store-id" x="1530" y="821">D3</text><text class="store-name" x="1560" y="821">Peer Rating Records</text>
-
-            <!-- Lane 5: Process 5.0 -->
-            <rect class="lane" x="32" y="944" width="1976" height="205" rx="14"/>
-            <text x="52" y="970" class="lane-title">05 · COLLABORATION REPUTATION</text>
-            <rect class="entity" x="65" y="1009" width="190" height="78" rx="7"/><text class="entity-text" x="160" y="1043">STUDENT</text><text class="entity-sub" x="160" y="1064">E1 · same entity</text>
-            <path class="flow-in" d="M255 1028 H485"/><text class="flow-label-green" x="370" y="1015" text-anchor="middle">Score and history requests</text>
-            <path class="flow-out" d="M485 1066 H255"/><text class="flow-label-purple" x="370" y="1083" text-anchor="middle">Collaboration scores and team history</text>
-            <circle class="process" cx="590" cy="1048" r="68"/><text class="process-id" x="590" y="1034">5.0</text><text class="process-name" x="590" y="1056">Manage Collaboration</text><text class="process-name" x="590" y="1075">Reputation</text>
-            <path class="flow-data" d="M1000 1028 H658"/><text class="flow-label-blue" x="820" y="1015" text-anchor="middle">Verified team history</text>
-            <line class="store-line" x1="1000" y1="1017" x2="1000" y2="1077"/><line class="store-line" x1="1000" y1="1017" x2="1190" y2="1017"/><line class="store-line" x1="1000" y1="1077" x2="1190" y2="1077"/><text class="store-id" x="1018" y="1039">D2</text><text class="store-name" x="1045" y="1039">Team &amp; Invitation Records</text>
-            <path class="flow-data" d="M1350 1048 H658"/><text class="flow-label-blue" x="1095" y="1035" text-anchor="middle">Validated peer rating data</text>
-            <line class="store-line" x1="1350" y1="1017" x2="1350" y2="1077"/><line class="store-line" x1="1350" y1="1017" x2="1530" y2="1017"/><line class="store-line" x1="1350" y1="1077" x2="1530" y2="1077"/><text class="store-id" x="1368" y="1039">D3</text><text class="store-name" x="1395" y="1039">Peer Rating Records</text>
-            <path class="flow-in" d="M658 1068 H1690"/><text class="flow-label-green" x="1165" y="1085" text-anchor="middle">Updated collaboration scores and history</text>
-            <line class="store-line" x1="1690" y1="1017" x2="1690" y2="1077"/><line class="store-line" x1="1690" y1="1017" x2="1990" y2="1017"/><line class="store-line" x1="1690" y1="1077" x2="1990" y2="1077"/><text class="store-id" x="1708" y="1039">D4</text><text class="store-name" x="1735" y="1039">Collaboration Scores &amp; History</text>
-
-            <!-- Lane 6: Process 6.0 -->
-            <rect class="lane" x="32" y="1162" width="1976" height="205" rx="14"/>
-            <text x="52" y="1188" class="lane-title">06 · ADMINISTRATIVE FUNCTIONS</text>
-            <rect class="entity admin" x="65" y="1227" width="190" height="78" rx="7"/><text class="entity-text" x="160" y="1258" style="fill:#c4b5fd">ADMIN /</text><text class="entity-text" x="160" y="1276" style="fill:#c4b5fd">COORDINATOR</text>
-            <path class="flow-in" d="M255 1246 H485"/><text class="flow-label-green" x="370" y="1233" text-anchor="middle">Monitoring and report requests</text>
-            <path class="flow-out" d="M485 1284 H255"/><text class="flow-label-purple" x="370" y="1301" text-anchor="middle">Team rosters, alerts and reports</text>
-            <circle class="process" cx="590" cy="1266" r="68"/><text class="process-id" x="590" y="1252">6.0</text><text class="process-name" x="590" y="1274">Manage Administrative</text><text class="process-name" x="590" y="1293">Functions</text>
-            <path class="flow-data" d="M1050 1246 H658"/><text class="flow-label-blue" x="850" y="1233" text-anchor="middle">Team and membership records · D2</text>
-            <path class="flow-data" d="M1350 1266 H658"/><text class="flow-label-blue" x="1005" y="1288" text-anchor="middle">Peer rating records · D3</text>
-            <path class="flow-data" d="M1650 1286 H658"/><text class="flow-label-blue" x="1150" y="1310" text-anchor="middle">Collaboration scores and history · D4</text>
-            <line class="store-line" x1="1050" y1="1219" x2="1050" y2="1279"/><line class="store-line" x1="1050" y1="1219" x2="1275" y2="1219"/><line class="store-line" x1="1050" y1="1279" x2="1275" y2="1279"/><text class="store-id" x="1070" y="1241">D2</text><text class="store-name" x="1100" y="1241">Team &amp; Invitation Records</text>
-            <line class="store-line" x1="1350" y1="1239" x2="1350" y2="1299"/><line class="store-line" x1="1350" y1="1239" x2="1575" y2="1239"/><line class="store-line" x1="1350" y1="1299" x2="1575" y2="1299"/><text class="store-id" x="1370" y="1261">D3</text><text class="store-name" x="1400" y="1261">Peer Rating Records</text>
-            <line class="store-line" x1="1650" y1="1259" x2="1650" y2="1319"/><line class="store-line" x1="1650" y1="1259" x2="1880" y2="1259"/><line class="store-line" x1="1650" y1="1319" x2="1880" y2="1319"/><text class="store-id" x="1670" y="1281">D4</text><text class="store-name" x="1700" y="1281">Collaboration Scores &amp; History</text>
-
-            <text x="38" y="1430" fill="#71717a" font-family="Inter,sans-serif" font-size="12">Note: Repeated E1 and D1–D4 symbols are layout repetitions of the same logical external entity and data stores, used to keep the process lanes readable.</text>
-            <text x="38" y="1455" fill="#52525b" font-family="JetBrains Mono,monospace" font-size="10">PROCESS BUBBLE = PROCESS · RECTANGLE = EXTERNAL ENTITY · PARALLEL LINES = DATA STORE · ARROW = DATA FLOW</text>
-          </svg>
+          <svg id="dfdSvg" class="dfd-svg zoomable" viewBox="0 0 1650 1570" preserveAspectRatio="xMinYMin meet" role="img" aria-label="DFD Level 0 showing six Quorum processes, the Student and Administrator external entities, and four logical data stores">
+  <defs>
+    <marker id="dfdArrowGreen" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#6ee7b7"/></marker>
+    <marker id="dfdArrowPurple" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#a78bfa"/></marker>
+    <marker id="dfdArrowBlue" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#60a5fa"/></marker>
+    <style>
+      .dfd-frame{fill:rgba(255,255,255,.008);stroke:rgba(255,255,255,.07);stroke-width:1.2;stroke-dasharray:5 8}
+      .lane{fill:rgba(255,255,255,.018);stroke:rgba(255,255,255,.085);stroke-width:1.1}
+      .lane-title{fill:#71717a;font:600 11px 'JetBrains Mono',monospace;letter-spacing:1px}
+      .entity{fill:#101923;stroke:#60a5fa;stroke-width:2}
+      .entity-admin{fill:#181326;stroke:#a78bfa;stroke-width:2}
+      .entity-text{fill:#bfdbfe;font:800 13px Inter,sans-serif;text-anchor:middle}
+      .entity-admin-text{fill:#c4b5fd;font:800 12px Inter,sans-serif;text-anchor:middle}
+      .entity-sub{fill:#71717a;font:10px 'JetBrains Mono',monospace;text-anchor:middle}
+      .process{fill:#10211f;stroke:#6ee7b7;stroke-width:2.3}
+      .process-id{fill:#6ee7b7;font:600 12px 'JetBrains Mono',monospace;text-anchor:middle}
+      .process-name{fill:#f4f4f5;font:700 13px Inter,sans-serif;text-anchor:middle}
+      .store-line{stroke:#a78bfa;stroke-width:2.1;fill:none}
+      .store-id{fill:#c4b5fd;font:600 11px 'JetBrains Mono',monospace}
+      .store-name{fill:#e4e4e7;font:600 12px Inter,sans-serif}
+      .flow-in{fill:none;stroke:#6ee7b7;stroke-width:1.9;marker-end:url(#dfdArrowGreen)}
+      .flow-out{fill:none;stroke:#a78bfa;stroke-width:1.9;marker-end:url(#dfdArrowPurple)}
+      .flow-store{fill:none;stroke:#60a5fa;stroke-width:1.7;marker-end:url(#dfdArrowBlue)}
+      .flow-label-in{fill:#a7f3d0;font:600 10.8px Inter,sans-serif;text-anchor:middle}
+      .flow-label-out{fill:#c4b5fd;font:600 10.8px Inter,sans-serif;text-anchor:middle}
+      .flow-label-store{fill:#bfdbfe;font:600 10.8px Inter,sans-serif;text-anchor:middle}
+      .note{fill:#71717a;font:11px Inter,sans-serif}
+      .note-mono{fill:#52525b;font:10px 'JetBrains Mono',monospace}
+    </style>
+  </defs>
+  <rect class="dfd-frame" x="18" y="18" width="1614" height="1532" rx="20"/>
+  <text x="42" y="48" class="lane-title">DFD LEVEL 0 · PROCESS DECOMPOSITION AND DATA MOVEMENT</text>
+  <text x="1605" y="48" class="lane-title" text-anchor="end">QUORUM</text>
+<rect class="lane" x="32" y="70" width="1586" height="220" rx="13"/>
+<text class="lane-title" x="52" y="95">1.0 · PROFILE MANAGEMENT</text>
+<rect class="entity" x="60" y="151" width="205" height="86" rx="8"/>
+<text class="entity-text" x="162.5" y="192">STUDENT</text>
+<text class="entity-sub" x="162.5" y="215">E1 · EXTERNAL ENTITY</text>
+<path class="flow-in" d="M 265 176 H 532.4"/>
+<text class="flow-label-in" x="365" y="146" text-anchor="middle"><tspan x="365" dy="0">Registration, login and</tspan><tspan x="365" dy="15">profile details</tspan></text>
+<path class="flow-out" d="M 532.4 212 H 265"/>
+<text class="flow-label-out" x="365" y="237" text-anchor="middle"><tspan x="365" dy="0">Account and profile status</tspan></text>
+<circle class="process" cx="600" cy="194" r="70"/>
+<text class="process-id" x="600" y="178">1.0</text>
+<text class="process-name" x="600" y="202">Student Profile</text>
+<text class="process-name" x="600" y="221">Management</text>
+<path class="store-line" d="M 1040 176 H 1590 M 1040 212 H 1590 M 1040 176 V 212"/>
+<text class="store-id" x="1058" y="198">D1</text>
+<text class="store-name" x="1092" y="198">Student Profiles</text>
+<path class="flow-store" d="M 669.3 184 H 1040"/>
+<text class="flow-label-store" x="825" y="170" text-anchor="middle">Create / update profile record</text>
+<path class="flow-store" d="M 1040 204 H 669.3"/>
+<text class="flow-label-store" x="825" y="225" text-anchor="middle">Saved profile and account data</text>
+<rect class="lane" x="32" y="306" width="1586" height="220" rx="13"/>
+<text class="lane-title" x="52" y="331">2.0 · TEAMMATE DISCOVERY</text>
+<rect class="entity" x="60" y="387" width="205" height="86" rx="8"/>
+<text class="entity-text" x="162.5" y="428">STUDENT</text>
+<text class="entity-sub" x="162.5" y="451">E1 · EXTERNAL ENTITY</text>
+<path class="flow-in" d="M 265 412 H 532.4"/>
+<text class="flow-label-in" x="365" y="387" text-anchor="middle"><tspan x="365" dy="0">Search and filter criteria</tspan></text>
+<path class="flow-out" d="M 532.4 448 H 265"/>
+<text class="flow-label-out" x="365" y="469" text-anchor="middle"><tspan x="365" dy="0">Search results and matching</tspan><tspan x="365" dy="15">student profiles</tspan></text>
+<circle class="process" cx="600" cy="430" r="70"/>
+<text class="process-id" x="600" y="414">2.0</text>
+<text class="process-name" x="600" y="438">Discover</text>
+<text class="process-name" x="600" y="457">Teammates</text>
+<path class="store-line" d="M 1040 364 H 1590 M 1040 400 H 1590 M 1040 364 V 400"/>
+<text class="store-id" x="1058" y="386">D1</text>
+<text class="store-name" x="1092" y="386">Student Profiles</text>
+<path class="flow-store" d="M 1040 382 H 651.0"/>
+<text class="flow-label-store" x="825" y="369" text-anchor="middle">Student profile data for matching</text>
+<path class="store-line" d="M 1040 460 H 1590 M 1040 496 H 1590 M 1040 460 V 496"/>
+<text class="store-id" x="1058" y="482">D4</text>
+<text class="store-name" x="1092" y="482">Collaboration Scores &amp; History</text>
+<path class="flow-store" d="M 1040 478 H 651.0"/>
+<text class="flow-label-store" x="825" y="465" text-anchor="middle">Collaboration scores and verified team history</text>
+<rect class="lane" x="32" y="542" width="1586" height="220" rx="13"/>
+<text class="lane-title" x="52" y="567">3.0 · TEAM FORMATION AND VERIFICATION</text>
+<rect class="entity" x="60" y="623" width="205" height="86" rx="8"/>
+<text class="entity-text" x="162.5" y="664">STUDENT</text>
+<text class="entity-sub" x="162.5" y="687">E1 · EXTERNAL ENTITY</text>
+<path class="flow-in" d="M 265 648 H 532.4"/>
+<text class="flow-label-in" x="365" y="618" text-anchor="middle"><tspan x="365" dy="0">Team creation, invitations and</tspan><tspan x="365" dy="15">membership responses</tspan></text>
+<path class="flow-out" d="M 532.4 684 H 265"/>
+<text class="flow-label-out" x="365" y="705" text-anchor="middle"><tspan x="365" dy="0">Invitation and team</tspan><tspan x="365" dy="15">verification status</tspan></text>
+<circle class="process" cx="600" cy="666" r="70"/>
+<text class="process-id" x="600" y="650">3.0</text>
+<text class="process-name" x="600" y="674">Team Formation</text>
+<text class="process-name" x="600" y="693">Verification</text>
+<path class="store-line" d="M 1040 593 H 1590 M 1040 629 H 1590 M 1040 593 V 629"/>
+<text class="store-id" x="1058" y="615">D1</text>
+<text class="store-name" x="1092" y="615">Student Profiles</text>
+<path class="flow-store" d="M 1040 611 H 643.3"/>
+<text class="flow-label-store" x="825" y="598" text-anchor="middle">Student identity and profile details</text>
+<path class="store-line" d="M 1040 693 H 1590 M 1040 729 H 1590 M 1040 693 V 729"/>
+<text class="store-id" x="1058" y="715">D2</text>
+<text class="store-name" x="1092" y="715">Team &amp; Invitation Records</text>
+<path class="flow-store" d="M 660.6 701 H 1040"/>
+<text class="flow-label-store" x="825" y="687" text-anchor="middle">Updated team and invitation records</text>
+<path class="flow-store" d="M 1040 721 H 643.3"/>
+<text class="flow-label-store" x="825" y="742" text-anchor="middle">Existing team and invitation records</text>
+<rect class="lane" x="32" y="778" width="1586" height="220" rx="13"/>
+<text class="lane-title" x="52" y="803">4.0 · PEER RATING MANAGEMENT</text>
+<rect class="entity" x="60" y="859" width="205" height="86" rx="8"/>
+<text class="entity-text" x="162.5" y="900">STUDENT</text>
+<text class="entity-sub" x="162.5" y="923">E1 · EXTERNAL ENTITY</text>
+<path class="flow-in" d="M 265 884 H 532.4"/>
+<text class="flow-label-in" x="365" y="854" text-anchor="middle"><tspan x="365" dy="0">Peer ratings and project</tspan><tspan x="365" dy="15">completion information</tspan></text>
+<path class="flow-out" d="M 532.4 920 H 265"/>
+<text class="flow-label-out" x="365" y="941" text-anchor="middle"><tspan x="365" dy="0">Rating eligibility and</tspan><tspan x="365" dy="15">submission confirmation</tspan></text>
+<circle class="process" cx="600" cy="902" r="70"/>
+<text class="process-id" x="600" y="886">4.0</text>
+<text class="process-name" x="600" y="910">Peer Rating</text>
+<text class="process-name" x="600" y="929">Management</text>
+<path class="store-line" d="M 1040 836 H 1590 M 1040 872 H 1590 M 1040 836 V 872"/>
+<text class="store-id" x="1058" y="858">D2</text>
+<text class="store-name" x="1092" y="858">Team &amp; Invitation Records</text>
+<path class="flow-store" d="M 1040 854 H 651.0"/>
+<text class="flow-label-store" x="825" y="841" text-anchor="middle">Verified membership and completion status</text>
+<path class="store-line" d="M 1040 932 H 1590 M 1040 968 H 1590 M 1040 932 V 968"/>
+<text class="store-id" x="1058" y="954">D3</text>
+<text class="store-name" x="1092" y="954">Peer Rating Records</text>
+<path class="flow-store" d="M 651.0 950 H 1040"/>
+<text class="flow-label-store" x="825" y="937" text-anchor="middle">Validated double-blind peer ratings</text>
+<rect class="lane" x="32" y="1014" width="1586" height="220" rx="13"/>
+<text class="lane-title" x="52" y="1039">5.0 · COLLABORATION REPUTATION</text>
+<rect class="entity" x="60" y="1095" width="205" height="86" rx="8"/>
+<text class="entity-text" x="162.5" y="1136">STUDENT</text>
+<text class="entity-sub" x="162.5" y="1159">E1 · EXTERNAL ENTITY</text>
+<path class="flow-in" d="M 265 1120 H 532.4"/>
+<text class="flow-label-in" x="365" y="1095" text-anchor="middle"><tspan x="365" dy="0">Score and history requests</tspan></text>
+<path class="flow-out" d="M 532.4 1156 H 265"/>
+<text class="flow-label-out" x="365" y="1177" text-anchor="middle"><tspan x="365" dy="0">Collaboration scores and</tspan><tspan x="365" dy="15">verified team history</tspan></text>
+<circle class="process" cx="600" cy="1138" r="70"/>
+<text class="process-id" x="600" y="1122">5.0</text>
+<text class="process-name" x="600" y="1146">Collaboration</text>
+<text class="process-name" x="600" y="1165">Reputation</text>
+<path class="store-line" d="M 1040 1068 H 1590 M 1040 1104 H 1590 M 1040 1068 V 1104"/>
+<text class="store-id" x="1058" y="1090">D2</text>
+<text class="store-name" x="1092" y="1090">Team &amp; Invitation Records</text>
+<path class="flow-store" d="M 1040 1086 H 646.9"/>
+<text class="flow-label-store" x="825" y="1073" text-anchor="middle">Verified team history</text>
+<path class="store-line" d="M 1040 1120 H 1590 M 1040 1156 H 1590 M 1040 1120 V 1156"/>
+<text class="store-id" x="1058" y="1142">D3</text>
+<text class="store-name" x="1092" y="1142">Peer Rating Records</text>
+<path class="flow-store" d="M 1040 1138 H 670.0"/>
+<text class="flow-label-store" x="825" y="1125" text-anchor="middle">Validated peer rating data</text>
+<path class="store-line" d="M 1040 1172 H 1590 M 1040 1208 H 1590 M 1040 1172 V 1208"/>
+<text class="store-id" x="1058" y="1194">D4</text>
+<text class="store-name" x="1092" y="1194">Collaboration Scores &amp; History</text>
+<path class="flow-store" d="M 646.9 1190 H 1040"/>
+<text class="flow-label-store" x="825" y="1177" text-anchor="middle">Updated collaboration scores and history</text>
+<rect class="lane" x="32" y="1250" width="1586" height="220" rx="13"/>
+<text class="lane-title" x="52" y="1275">6.0 · ADMINISTRATIVE FUNCTIONS</text>
+<rect class="entity-admin" x="60" y="1331" width="205" height="86" rx="8"/>
+<text class="entity-admin-text" x="162.5" y="1365">ADMINISTRATOR /</text>
+<text class="entity-admin-text" x="162.5" y="1383">COORDINATOR</text>
+<text class="entity-sub" x="162.5" y="1403">E2 · EXTERNAL ENTITY</text>
+<path class="flow-in" d="M 265 1356 H 532.4"/>
+<text class="flow-label-in" x="365" y="1331" text-anchor="middle"><tspan x="365" dy="0">Monitoring and report requests</tspan></text>
+<path class="flow-out" d="M 532.4 1392 H 265"/>
+<text class="flow-label-out" x="365" y="1413" text-anchor="middle"><tspan x="365" dy="0">Team rosters, anomaly alerts</tspan><tspan x="365" dy="15">and collaboration reports</tspan></text>
+<circle class="process" cx="600" cy="1374" r="70"/>
+<text class="process-id" x="600" y="1358">6.0</text>
+<text class="process-name" x="600" y="1382">Administrative</text>
+<text class="process-name" x="600" y="1401">Functions</text>
+<path class="store-line" d="M 1040 1304 H 1590 M 1040 1340 H 1590 M 1040 1304 V 1340"/>
+<text class="store-id" x="1058" y="1326">D2</text>
+<text class="store-name" x="1092" y="1326">Team &amp; Invitation Records</text>
+<path class="flow-store" d="M 1040 1322 H 646.9"/>
+<text class="flow-label-store" x="825" y="1309" text-anchor="middle">Team and membership records</text>
+<path class="store-line" d="M 1040 1356 H 1590 M 1040 1392 H 1590 M 1040 1356 V 1392"/>
+<text class="store-id" x="1058" y="1378">D3</text>
+<text class="store-name" x="1092" y="1378">Peer Rating Records</text>
+<path class="flow-store" d="M 1040 1374 H 670.0"/>
+<text class="flow-label-store" x="825" y="1361" text-anchor="middle">Peer rating and anomaly information</text>
+<path class="store-line" d="M 1040 1408 H 1590 M 1040 1444 H 1590 M 1040 1408 V 1444"/>
+<text class="store-id" x="1058" y="1430">D4</text>
+<text class="store-name" x="1092" y="1430">Collaboration Scores &amp; History</text>
+<path class="flow-store" d="M 1040 1426 H 646.9"/>
+<text class="flow-label-store" x="825" y="1413" text-anchor="middle">Collaboration scores and history</text>
+<text class="note" x="44" y="1510">Repeated E1 / E2 and D1–D4 symbols are layout repetitions of the same logical external entities and data stores.</text>
+  <text class="note-mono" x="44" y="1534">RECTANGLE = EXTERNAL ENTITY · CIRCLE = PROCESS · PARALLEL LINES = DATA STORE · ARROW = DIRECTION OF DATA FLOW</text>
+</svg>
         </div>
         <div class="diagram-legend"><span class="legend-item"><span class="legend-shape"></span> External entity</span><span class="legend-item"><span class="legend-circle"></span> Process</span><span class="legend-item"><span class="legend-store"></span> Data store</span><span class="legend-item">→ Data flow</span></div>
-        <div class="diagram-caption">Figure 2. DFD Level 0 for the proposed Quorum system. Repeated external-entity and data-store symbols represent the same logical entity or store and are used to improve diagram readability.</div>
+        <div class="diagram-caption">Figure 2. DFD Level 0 for the proposed Quorum system. Each lane shows one major process and its external and data-store flows; repeated symbols represent the same logical entity or store.</div>
       </div>
 
       <div class="section-intro reveal" style="margin-top:3rem">
@@ -551,19 +653,25 @@
       revealItems.forEach((item) => { item.style.opacity = 1; item.style.transform = 'none'; });
     }
 
-    // Diagram zoom controls.
-    const zoomLevels = new WeakMap();
+    // Diagram zoom controls. Zoom changes the SVG canvas width and preserves horizontal scrolling.
+    const zoomStates = new WeakMap();
     document.querySelectorAll('[data-zoom]').forEach((button) => {
       button.addEventListener('click', () => {
         const svg = document.getElementById(button.dataset.target);
         if (!svg) return;
-        const current = zoomLevels.get(svg) || 1;
-        let next = current;
-        if (button.dataset.zoom === 'in') next = Math.min(1.65, current + .15);
-        if (button.dataset.zoom === 'out') next = Math.max(.65, current - .15);
-        if (button.dataset.zoom === 'reset') next = 1;
-        zoomLevels.set(svg, next);
-        svg.style.width = `${next * 100}%`;
+        const defaultMinWidth = svg.id === 'contextSvg' ? 1240 : 1320;
+        const state = zoomStates.get(svg) || { scale: 1, minWidth: defaultMinWidth };
+        if (button.dataset.zoom === 'in') state.scale = Math.min(1.6, state.scale + .15);
+        if (button.dataset.zoom === 'out') state.scale = Math.max(.7, state.scale - .15);
+        if (button.dataset.zoom === 'reset') state.scale = 1;
+        if (state.scale === 1) {
+          svg.style.width = '';
+          svg.style.minWidth = '';
+        } else {
+          svg.style.width = `${state.scale * 100}%`;
+          svg.style.minWidth = `${state.minWidth * state.scale}px`;
+        }
+        zoomStates.set(svg, state);
       });
     });
   </script>
