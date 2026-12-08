@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quorum Labs OCC 10 | WIA2006 Weekly Progress 7: Context Diagram and DFD Level 0">
+  <title>Quorum | Weekly Progress 7</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #06060a;
+      --surface: rgba(255,255,255,.035);
+      --surface-hover: rgba(255,255,255,.065);
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --muted: #71717a;
+      --accent: #6ee7b7;
+      --accent-soft: rgba(110,231,183,.12);
+      --purple: #a78bfa;
+      --blue: #60a5fa;
+      --amber: #fbbf24;
+      --border: rgba(255,255,255,.09);
+      --border-hover: rgba(255,255,255,.18);
+      --font: 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+      --mono: 'JetBrains Mono',monospace;
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 28px;
+      --ease: cubic-bezier(.23,1,.32,1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { background: var(--bg); color: var(--text-primary); font-family: var(--font); line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    a { color: inherit; }
+
+    .bg-layer { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+    .bg-base { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 45% at 50% -15%,rgba(110,231,183,.09),transparent),radial-gradient(ellipse 55% 40% at 100% 42%,rgba(167,139,250,.07),transparent),radial-gradient(ellipse 55% 40% at 0% 82%,rgba(96,165,250,.055),transparent); }
+    .bg-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(ellipse at center,black 25%,transparent 82%); -webkit-mask-image: radial-gradient(ellipse at center,black 25%,transparent 82%); }
+    .bg-orb { position: absolute; border-radius: 50%; filter: blur(105px); opacity: .42; will-change: transform; }
+    .orb-1 { width: 520px; height: 520px; top: -12%; left: -13%; background: radial-gradient(circle,rgba(110,231,183,.42),transparent 70%); }
+    .orb-2 { width: 620px; height: 620px; top: 35%; right: -18%; background: radial-gradient(circle,rgba(167,139,250,.30),transparent 70%); }
+    .orb-3 { width: 460px; height: 460px; bottom: -16%; left: 28%; background: radial-gradient(circle,rgba(96,165,250,.25),transparent 70%); }
+    .bg-noise { position: absolute; inset: 0; opacity: .03; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); mix-blend-mode: overlay; }
+    .bg-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center,transparent 35%,rgba(6,6,10,.82) 100%); }
+
+    .scroll-progress { position: fixed; z-index: 1001; top: 0; left: 0; width: 0; height: 2px; background: linear-gradient(90deg,var(--accent),var(--purple),var(--blue)); box-shadow: 0 0 12px var(--accent-soft); }
+    nav { position: fixed; z-index: 1000; top: 0; left: 0; right: 0; padding: 1.05rem 2.5rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; border-bottom: 1px solid var(--border); background: rgba(6,6,10,.48); backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%); transition: background .3s var(--ease); }
+    nav.scrolled { background: rgba(6,6,10,.9); }
+    .nav-brand { text-decoration: none; font-weight: 800; letter-spacing: -.03em; font-size: 1.2rem; display: inline-flex; align-items: center; gap: .55rem; white-space: nowrap; }
+    .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .55; transform: scale(.84); } }
+    .nav-links { display: flex; align-items: center; gap: 1.7rem; }
+    .nav-links a { text-decoration: none; color: var(--text-secondary); font-size: .82rem; font-weight: 600; transition: color .25s; }
+    .nav-links a:hover { color: var(--accent); }
+
+    .container { width: min(1140px,calc(100% - 4rem)); margin: 0 auto; position: relative; z-index: 1; }
+    section { min-height: 75vh; padding: 7.5rem 0; display: flex; flex-direction: column; justify-content: center; position: relative; }
+    .hero { min-height: 100vh; padding-top: 10rem; }
+    .hero-label { display: inline-flex; align-items: center; gap: .55rem; padding: .48rem .9rem; border: 1px solid rgba(110,231,183,.25); border-radius: 999px; background: rgba(110,231,183,.055); color: var(--accent); text-transform: uppercase; letter-spacing: .14em; font-size: .72rem; font-weight: 700; margin-bottom: 1.7rem; }
+    .hero-label::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 9px var(--accent); }
+    h1,h2,h3 { font-weight: 800; letter-spacing: -.035em; line-height: 1.12; }
+    h1 { font-size: clamp(2.7rem,6.5vw,5.2rem); max-width: 900px; margin-bottom: 1.4rem; }
+    h1 .gradient,h2 .gradient { background: linear-gradient(130deg,var(--accent),var(--purple)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    h2 { font-size: clamp(2rem,4.2vw,3.45rem); margin-bottom: 1.15rem; }
+    h3 { font-size: 1.15rem; letter-spacing: -.015em; margin-bottom: .55rem; }
+    p { color: var(--text-secondary); font-size: 1rem; max-width: 70ch; }
+    .hero-copy { font-size: 1.18rem; max-width: 700px; margin-bottom: 1.7rem; }
+    .meta { font-size: .85rem; color: var(--text-secondary); }
+    .meta strong { color: var(--text-primary); font-weight: 600; }
+    .section-kicker { color: var(--accent); font-family: var(--mono); font-size: .73rem; letter-spacing: .12em; text-transform: uppercase; display: block; margin-bottom: 1rem; }
+    .section-intro { margin-bottom: 2.4rem; }
+    .section-intro p { max-width: 760px; }
+
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(245px,1fr)); gap: 1.15rem; margin-top: 2.25rem; }
+    .card { padding: 1.65rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); position: relative; overflow: hidden; backdrop-filter: blur(12px); transition: transform .35s var(--ease),border-color .35s,background .35s,box-shadow .35s; }
+    .card::after { content: ''; pointer-events: none; position: absolute; inset: 0; opacity: 0; background: radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(110,231,183,.075),transparent 42%); transition: opacity .3s; }
+    .card:hover { transform: translateY(-4px); border-color: var(--border-hover); background: var(--surface-hover); box-shadow: 0 20px 45px rgba(0,0,0,.25); }
+    .card:hover::after { opacity: 1; }
+    .card > * { position: relative; z-index: 1; }
+    .card-index { color: var(--accent); font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; display: block; margin-bottom: .85rem; }
+    .card p { font-size: .92rem; line-height: 1.7; }
+    .icon-box { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid rgba(110,231,183,.2); background: var(--accent-soft); color: var(--accent); border-radius: 12px; font-family: var(--mono); font-size: .8rem; font-weight: 700; margin-bottom: 1.05rem; }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+    .pill { border: 1px solid var(--border); border-radius: 999px; color: var(--text-secondary); background: rgba(255,255,255,.025); padding: .42rem .75rem; font-size: .76rem; }
+    .pill.accent { border-color: rgba(110,231,183,.28); color: var(--accent); background: rgba(110,231,183,.06); }
+    .pill.purple { border-color: rgba(167,139,250,.28); color: #c4b5fd; background: rgba(167,139,250,.06); }
+    .pill.blue { border-color: rgba(96,165,250,.28); color: #93c5fd; background: rgba(96,165,250,.06); }
+
+    .diagram-shell { border: 1px solid var(--border); border-radius: 22px; background: rgba(10,10,16,.86); overflow: hidden; box-shadow: 0 28px 70px rgba(0,0,0,.28); }
+    .diagram-topbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 1rem 1.2rem; border-bottom: 1px solid var(--border); background: rgba(255,255,255,.025); }
+    .diagram-title { display: flex; align-items: center; gap: .7rem; font-size: .88rem; font-weight: 700; }
+    .diagram-title .mini-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+    .diagram-tools { display: flex; align-items: center; gap: .45rem; }
+    .tool-btn { border: 1px solid var(--border); background: rgba(255,255,255,.035); color: var(--text-secondary); padding: .42rem .65rem; border-radius: 8px; font: 600 .75rem var(--font); cursor: pointer; transition: .2s; }
+    .tool-btn:hover { color: var(--accent); border-color: rgba(110,231,183,.35); }
+    .diagram-scroll { overflow: auto; padding: 1.1rem; scrollbar-color: rgba(110,231,183,.35) rgba(255,255,255,.04); }
+    .diagram-scroll svg { display: block; max-width: none; height: auto; margin: 0 auto; }
+    .context-svg { width: 100%; min-width: 850px; }
+    .dfd-svg { width: 100%; min-width: 1050px; }
+    .diagram-caption { padding: .85rem 1.2rem 1.05rem; border-top: 1px solid var(--border); font-size: .78rem; color: var(--muted); }
+    .diagram-legend { display: flex; flex-wrap: wrap; gap: 1rem; padding: 0 1.2rem 1rem; color: var(--text-secondary); font-size: .75rem; }
+    .legend-item { display: inline-flex; align-items: center; gap: .45rem; }
+    .legend-shape { width: 19px; height: 13px; border: 1.5px solid var(--blue); border-radius: 3px; }
+    .legend-circle { width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid var(--accent); }
+    .legend-store { width: 19px; height: 13px; border-top: 2px solid var(--purple); border-bottom: 2px solid var(--purple); }
+    .diagram-note { margin-top: 1rem; padding: 1rem 1.15rem; border: 1px solid rgba(110,231,183,.16); border-radius: 12px; background: rgba(110,231,183,.045); color: var(--text-secondary); font-size: .86rem; }
+    .diagram-note strong { color: var(--accent); }
+
+    .flow-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .flow-panel { padding: 1.35rem; border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius-md); }
+    .flow-panel h3 { font-size: 1rem; display: flex; align-items: center; gap: .55rem; }
+    .flow-panel h3 .flow-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .flow-panel.out h3 .flow-dot { background: var(--purple); }
+    .flow-panel ul { padding-left: 1.15rem; margin-top: .75rem; color: var(--text-secondary); font-size: .87rem; }
+    .flow-panel li { padding: .2rem 0; }
+
+    .process-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin-top: 2rem; }
+    .process-card { display: flex; gap: 1rem; padding: 1.35rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); transition: .3s var(--ease); }
+    .process-card:hover { border-color: var(--border-hover); transform: translateY(-3px); background: var(--surface-hover); }
+    .process-number { flex: 0 0 54px; height: 54px; display: grid; place-items: center; border-radius: 14px; background: rgba(110,231,183,.08); border: 1px solid rgba(110,231,183,.2); color: var(--accent); font: 600 .76rem var(--mono); }
+    .process-card p { font-size: .88rem; }
+
+    .store-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin-top: 2rem; }
+    .store-card { border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); padding: 1.4rem; }
+    .store-head { display: flex; align-items: center; gap: .8rem; margin-bottom: .8rem; }
+    .store-symbol { width: 44px; height: 35px; border-top: 2px solid var(--purple); border-bottom: 2px solid var(--purple); display: grid; place-items: center; color: #c4b5fd; font: 600 .7rem var(--mono); }
+    .store-head h3 { margin: 0; font-size: 1rem; }
+    .store-head small { display: block; color: var(--purple); font: .68rem var(--mono); margin-bottom: .15rem; }
+    .store-card p { font-size: .88rem; }
+
+    .balance-visual { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1.15rem; margin: 2rem 0; }
+    .balance-box { padding: 1.5rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); min-height: 180px; }
+    .balance-box h3 { color: var(--accent); }
+    .balance-box ul { padding-left: 1.1rem; margin-top: .65rem; color: var(--text-secondary); font-size: .85rem; }
+    .balance-arrow { color: var(--purple); font-size: 1.7rem; font-family: var(--mono); }
+    .check-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; margin-top: 1.5rem; }
+    .check-item { display: flex; gap: .7rem; align-items: flex-start; padding: .9rem 1rem; border: 1px solid var(--border); border-radius: 12px; background: rgba(255,255,255,.025); color: var(--text-secondary); font-size: .86rem; }
+    .check-item .check { color: var(--accent); font-weight: 800; }
+    .closing { padding: 2.25rem; border: 1px solid rgba(110,231,183,.18); border-radius: var(--radius-lg); background: radial-gradient(ellipse at top left,rgba(110,231,183,.08),transparent 55%),rgba(255,255,255,.025); }
+    .closing-phrase { font-size: clamp(1.35rem,3vw,2.2rem); font-weight: 800; letter-spacing: -.03em; margin: .7rem 0; }
+    .closing-phrase span { color: var(--accent); }
+    footer { border-top: 1px solid var(--border); padding: 3.5rem 0; text-align: center; position: relative; z-index: 1; }
+    footer p { margin: 0 auto; font-size: .8rem; }
+    footer strong { color: var(--text-primary); }
+
+    .reveal { opacity: 0; transform: translateY(32px); }
+    @media (max-width: 850px) {
+      nav { padding: .95rem 1.2rem; }
+      .nav-links { gap: .9rem; }
+      .nav-links a { font-size: .73rem; }
+      .container { width: min(100% - 2.2rem,1140px); }
+      section { padding: 6rem 0; }
+      .hero { padding-top: 8.5rem; }
+      .flow-grid,.process-grid,.store-grid,.check-list { grid-template-columns: 1fr; }
+      .balance-visual { grid-template-columns: 1fr; }
+      .balance-arrow { transform: rotate(90deg); justify-self: center; }
+    }
+    @media (max-width: 560px) {
+      .nav-links { display: none; }
+      .hero-copy { font-size: 1.02rem; }
+      .diagram-scroll { padding: .65rem; }
+      .diagram-topbar { padding: .8rem; }
+      .card { padding: 1.35rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true">
+    <div class="bg-base"></div><div class="bg-grid" id="bgGrid"></div>
+    <div class="bg-orb orb-1" id="orb1"></div><div class="bg-orb orb-2" id="orb2"></div><div class="bg-orb orb-3" id="orb3"></div>
+    <div class="bg-noise"></div><div class="bg-vignette"></div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <nav id="nav">
+    <a class="nav-brand" href="#top">Quorum <span class="brand-dot"></span></a>
+    <div class="nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#context">Context</a>
+      <a href="#dfd">DFD Level 0</a>
+      <a href="#datastores">Data Stores</a>
+      <a href="#balancing">Balancing</a>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="reveal">
+        <span class="hero-label">Weekly Progress 7 · OCC 10</span>
+        <h1>Context Diagram <br>&amp; <span class="gradient">DFD Level 0</span></h1>
+        <p class="hero-copy">Modelling how data enters, moves through and leaves the proposed Quorum team-formation and peer-reputation system.</p>
+        <p class="meta"><strong>Course:</strong> WIA2006 SAD &nbsp;|&nbsp; <strong>Group:</strong> OCC 10 &nbsp;|&nbsp; <strong>Lecturer:</strong> Dr. Muhamad Nur Firdaus bin Sahran</p>
+        <div class="pill-row"><span class="pill accent">Context Diagram</span><span class="pill purple">DFD Diagram 0</span><span class="pill blue">Proposed System</span></div>
+      </div>
+    </section>
+
+    <section id="overview" class="container">
+      <div class="section-intro reveal">
+        <span class="section-kicker">01 / Assignment Overview</span>
+        <h2>Two views of <span class="gradient">one system</span></h2>
+        <p>Weekly Progress 7 develops the proposed system models. The Context Diagram defines Quorum's boundary and external interactions, while DFD Level 0 decomposes the system into its major processes and data stores.</p>
+      </div>
+      <div class="card-grid reveal">
+        <article class="card"><span class="card-index">Deliverable 01</span><div class="icon-box">CD</div><h3>Context Diagram</h3><p>Shows Quorum as one central process and identifies the external entities that send information to or receive information from the system.</p></article>
+        <article class="card"><span class="card-index">Deliverable 02</span><div class="icon-box">DFD</div><h3>DFD Level 0</h3><p>Breaks the single system process into six major processes and identifies the data stores used to support them.</p></article>
+        <article class="card"><span class="card-index">Modelling Rule</span><div class="icon-box">0→6</div><h3>Consistent Decomposition</h3><p>The external inputs and outputs in the Context Diagram must remain consistent when the system is decomposed into DFD Level 0.</p></article>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="section-intro reveal">
+        <span class="section-kicker">02 / Proposed System</span>
+        <h2>Introducing <span class="gradient">Quorum</span></h2>
+        <p>Quorum brings student team formation and collaboration reputation into one organised platform through three connected pillars.</p>
+      </div>
+      <div class="card-grid reveal">
+        <article class="card"><span class="card-index">01 · Discover</span><div class="icon-box">F</div><h3>FIND</h3><p>Students manage profiles, showcase skills and availability, and discover potential teammates using search and filtering.</p></article>
+        <article class="card"><span class="card-index">02 · Confirm</span><div class="icon-box">V</div><h3>VERIFY</h3><p>Students create teams, invite members and confirm membership. A team is treated as verified after all members confirm.</p></article>
+        <article class="card"><span class="card-index">03 · Evaluate</span><div class="icon-box">R</div><h3>RATE</h3><p>Verified teammates submit double-blind peer ratings after project completion across five collaboration dimensions.</p></article>
+      </div>
+      <div class="pill-row reveal"><span class="pill">Contribution</span><span class="pill">Reliability</span><span class="pill">Communication</span><span class="pill">Quality of Work</span><span class="pill">Teamwork</span></div>
+    </section>
+
+    <section id="context" class="container">
+      <div class="section-intro reveal">
+        <span class="section-kicker">03 / Deliverable One</span>
+        <h2>Context <span class="gradient">Diagram</span></h2>
+        <p>The Context Diagram treats Quorum as one process, numbered 0. It shows the system boundary and the high-level information exchanged with the two external entities.</p>
+      </div>
+      <div class="diagram-shell reveal">
+        <div class="diagram-topbar">
+          <div class="diagram-title"><span class="mini-dot"></span> Context Diagram · Proposed Quorum System</div>
+          <div class="diagram-tools"><button class="tool-btn" data-zoom="out" data-target="contextSvg">−</button><button class="tool-btn" data-zoom="reset" data-target="contextSvg">Reset</button><button class="tool-btn" data-zoom="in" data-target="contextSvg">+</button></div>
+        </div>
+        <div class="diagram-scroll" id="contextScroll">
+          <svg id="contextSvg" class="context-svg zoomable" viewBox="0 0 1500 690" role="img" aria-label="Context diagram showing Student and Administrator Coordinator interacting with the Quorum system">
+            <defs>
+              <marker id="ctxArrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#6ee7b7"/></marker>
+              <marker id="ctxArrowPurple" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#a78bfa"/></marker>
+              <filter id="ctxGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <rect x="24" y="24" width="1452" height="642" rx="22" fill="rgba(255,255,255,.012)" stroke="rgba(255,255,255,.055)" stroke-dasharray="5 8"/>
+            <!-- Student entity -->
+            <rect x="65" y="258" width="280" height="166" rx="12" fill="#101923" stroke="#60a5fa" stroke-width="2"/>
+            <text x="205" y="326" text-anchor="middle" fill="#93c5fd" font-family="Inter, sans-serif" font-size="19" font-weight="800">STUDENT</text>
+            <text x="205" y="355" text-anchor="middle" fill="#a1a1aa" font-family="Inter, sans-serif" font-size="13">External Entity</text>
+            <text x="205" y="382" text-anchor="middle" fill="#71717a" font-family="JetBrains Mono, monospace" font-size="11">E1</text>
+            <!-- Central process -->
+            <circle cx="755" cy="341" r="182" fill="#10211f" stroke="#6ee7b7" stroke-width="2.7" filter="url(#ctxGlow)"/>
+            <text x="755" y="280" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600">PROCESS 0</text>
+            <text x="755" y="326" text-anchor="middle" fill="#f4f4f5" font-family="Inter, sans-serif" font-size="23" font-weight="800">QUORUM</text>
+            <text x="755" y="359" text-anchor="middle" fill="#e4e4e7" font-family="Inter, sans-serif" font-size="15" font-weight="600">Team Formation &amp;</text>
+            <text x="755" y="382" text-anchor="middle" fill="#e4e4e7" font-family="Inter, sans-serif" font-size="15" font-weight="600">Peer Reputation System</text>
+            <!-- Admin entity -->
+            <rect x="1155" y="258" width="280" height="166" rx="12" fill="#181326" stroke="#a78bfa" stroke-width="2"/>
+            <text x="1295" y="321" text-anchor="middle" fill="#c4b5fd" font-family="Inter, sans-serif" font-size="17" font-weight="800">ADMINISTRATOR /</text>
+            <text x="1295" y="346" text-anchor="middle" fill="#c4b5fd" font-family="Inter, sans-serif" font-size="17" font-weight="800">COORDINATOR</text>
+            <text x="1295" y="379" text-anchor="middle" fill="#a1a1aa" font-family="Inter, sans-serif" font-size="13">External Entity · E2</text>
+            <!-- Student high-level flows -->
+            <path d="M345 293 C430 293 475 236 580 236" fill="none" stroke="#6ee7b7" stroke-width="2.2" marker-end="url(#ctxArrow)"/>
+            <text x="455" y="216" text-anchor="middle" fill="#a7f3d0" font-family="Inter, sans-serif" font-size="12" font-weight="600">Account, profile, search,</text>
+            <text x="455" y="233" text-anchor="middle" fill="#a7f3d0" font-family="Inter, sans-serif" font-size="12" font-weight="600">team and rating data</text>
+            <path d="M580 448 C475 448 430 390 345 390" fill="none" stroke="#a78bfa" stroke-width="2.2" marker-end="url(#ctxArrowPurple)"/>
+            <text x="455" y="473" text-anchor="middle" fill="#c4b5fd" font-family="Inter, sans-serif" font-size="12" font-weight="600">Profiles, search results,</text>
+            <text x="455" y="490" text-anchor="middle" fill="#c4b5fd" font-family="Inter, sans-serif" font-size="12" font-weight="600">team status and reputation</text>
+            <!-- Admin flows -->
+            <path d="M1155 298 C1065 298 1040 244 930 244" fill="none" stroke="#a78bfa" stroke-width="2.2" marker-end="url(#ctxArrowPurple)"/>
+            <text x="1045" y="218" text-anchor="middle" fill="#c4b5fd" font-family="Inter, sans-serif" font-size="12" font-weight="600">Monitoring and report requests</text>
+            <path d="M930 436 C1040 436 1065 390 1155 390" fill="none" stroke="#6ee7b7" stroke-width="2.2" marker-end="url(#ctxArrow)"/>
+            <text x="1045" y="469" text-anchor="middle" fill="#a7f3d0" font-family="Inter, sans-serif" font-size="12" font-weight="600">Team rosters, anomaly alerts</text>
+            <text x="1045" y="486" text-anchor="middle" fill="#a7f3d0" font-family="Inter, sans-serif" font-size="12" font-weight="600">and collaboration reports</text>
+            <text x="755" y="594" text-anchor="middle" fill="#71717a" font-family="JetBrains Mono, monospace" font-size="11">SYSTEM BOUNDARY: QUORUM</text>
+            <text x="755" y="625" text-anchor="middle" fill="#52525b" font-family="Inter, sans-serif" font-size="11">One process · Two external entities · No internal data stores shown</text>
+          </svg>
+        </div>
+        <div class="diagram-legend"><span class="legend-item"><span class="legend-shape"></span> External entity</span><span class="legend-item"><span class="legend-circle"></span> System process</span><span class="legend-item">→ Data flow</span></div>
+        <div class="diagram-caption">Figure 1. Context Diagram for the proposed Quorum system. Related information is grouped into high-level data-flow labels for readability.</div>
+      </div>
+      <div class="flow-grid reveal">
+        <div class="flow-panel"><h3><span class="flow-dot"></span> Student → Quorum</h3><ul><li>Registration, login and profile information</li><li>Search and filter criteria</li><li>Team creation, invitations and membership responses</li><li>Peer ratings and project completion information</li><li>Profile, score and history requests</li></ul></div>
+        <div class="flow-panel out"><h3><span class="flow-dot"></span> Quorum → Student</h3><ul><li>Account and profile status</li><li>Search results and student profiles</li><li>Invitation and team verification status</li><li>Rating submission confirmation</li><li>Collaboration scores and verified team history</li></ul></div>
+        <div class="flow-panel"><h3><span class="flow-dot"></span> Administrator / Coordinator → Quorum</h3><ul><li>Monitoring requests</li><li>Report requests</li></ul></div>
+        <div class="flow-panel out"><h3><span class="flow-dot"></span> Quorum → Administrator / Coordinator</h3><ul><li>Verified team rosters</li><li>Rating anomaly alerts</li><li>Collaboration reports</li></ul></div>
+      </div>
+    </section>
+
+    <section id="dfd" class="container">
+      <div class="section-intro reveal">
+        <span class="section-kicker">04 / Deliverable Two</span>
+        <h2>DFD <span class="gradient">Level 0</span></h2>
+        <p>DFD Level 0 decomposes Quorum into six major processes. It also shows the data stores used by those processes and the information exchanged with the external entities.</p>
+      </div>
+      <div class="card-grid reveal">
+        <article class="card"><span class="card-index">External entity</span><h3>Student</h3><p>Provides profile information, search criteria, team actions, peer ratings and requests for collaboration information.</p></article>
+        <article class="card"><span class="card-index">External entity</span><h3>Administrator / Coordinator</h3><p>Requests monitoring information and reports, and receives team rosters, anomaly alerts and collaboration reports.</p></article>
+        <article class="card"><span class="card-index">System structure</span><h3>6 Processes · 4 Data Stores</h3><p>The main processes support profiles, discovery, team verification, ratings, reputation and administrative functions.</p></article>
+      </div>
+
+      <div class="diagram-shell reveal" style="margin-top:2.5rem">
+        <div class="diagram-topbar">
+          <div class="diagram-title"><span class="mini-dot"></span> DFD Level 0 · Complete Process and Data-Store View</div>
+          <div class="diagram-tools"><button class="tool-btn" data-zoom="out" data-target="dfdSvg">−</button><button class="tool-btn" data-zoom="reset" data-target="dfdSvg">Reset</button><button class="tool-btn" data-zoom="in" data-target="dfdSvg">+</button></div>
+        </div>
+        <div class="diagram-scroll" id="dfdScroll">
+          <svg id="dfdSvg" class="dfd-svg zoomable" viewBox="0 0 2040 1570" role="img" aria-label="DFD Level 0 showing six Quorum processes, four data stores and Student and Administrator external entities">
+            <defs>
+              <marker id="dfdArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6ee7b7"/></marker>
+              <marker id="dfdArrowPurple" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#a78bfa"/></marker>
+              <marker id="dfdArrowBlue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#60a5fa"/></marker>
+              <style>
+                .lane { fill:rgba(255,255,255,.018); stroke:rgba(255,255,255,.07); stroke-width:1; }
+                .lane-title { fill:#71717a; font:600 11px 'JetBrains Mono',monospace; letter-spacing:1px; }
+                .entity { fill:#101923; stroke:#60a5fa; stroke-width:1.8; }
+                .entity.admin { fill:#181326; stroke:#a78bfa; }
+                .entity-text { fill:#bfdbfe; font:700 13px Inter,sans-serif; text-anchor:middle; }
+                .entity-sub { fill:#71717a; font:10px 'JetBrains Mono',monospace; text-anchor:middle; }
+                .process { fill:#10211f; stroke:#6ee7b7; stroke-width:2; }
+                .process-id { fill:#6ee7b7; font:600 12px 'JetBrains Mono',monospace; text-anchor:middle; }
+                .process-name { fill:#f4f4f5; font:700 14px Inter,sans-serif; text-anchor:middle; }
+                .store-line { stroke:#a78bfa; stroke-width:2; }
+                .store-id { fill:#c4b5fd; font:600 11px 'JetBrains Mono',monospace; }
+                .store-name { fill:#e4e4e7; font:600 12px Inter,sans-serif; }
+                .flow-in { fill:none; stroke:#6ee7b7; stroke-width:1.8; marker-end:url(#dfdArrow); }
+                .flow-out { fill:none; stroke:#a78bfa; stroke-width:1.8; marker-end:url(#dfdArrowPurple); }
+                .flow-data { fill:none; stroke:#60a5fa; stroke-width:1.6; marker-end:url(#dfdArrowBlue); }
+                .flow-label { fill:#a1a1aa; font:10.5px Inter,sans-serif; }
+                .flow-label-green { fill:#a7f3d0; font:10.5px Inter,sans-serif; }
+                .flow-label-purple { fill:#c4b5fd; font:10.5px Inter,sans-serif; }
+                .flow-label-blue { fill:#bfdbfe; font:10.5px Inter,sans-serif; }
+              </style>
+            </defs>
+            <rect x="18" y="18" width="2004" height="1534" rx="20" fill="rgba(255,255,255,.008)" stroke="rgba(255,255,255,.05)" stroke-dasharray="5 8"/>
+            <text x="38" y="49" class="lane-title">PROCESS LANES · REPEATED ENTITY / DATA-STORE SYMBOLS REPRESENT THE SAME LOGICAL ENTITY OR STORE</text>
+
+            <!-- Lane 1: Process 1.0 -->
+            <rect class="lane" x="32" y="72" width="1976" height="205" rx="14"/>
+            <text x="52" y="98" class="lane-title">01 · PROFILE MANAGEMENT</text>
+            <rect class="entity" x="65" y="137" width="190" height="78" rx="7"/>
+            <text class="entity-text" x="160" y="171">STUDENT</text><text class="entity-sub" x="160" y="192">E1 · external entity</text>
+            <path class="flow-in" d="M255 158 H485"/><text class="flow-label-green" x="370" y="145" text-anchor="middle">Registration, login and profile details</text>
+            <path class="flow-out" d="M485 194 H255"/><text class="flow-label-purple" x="370" y="211" text-anchor="middle">Account and profile status</text>
+            <circle class="process" cx="590" cy="176" r="68"/><text class="process-id" x="590" y="162">1.0</text><text class="process-name" x="590" y="184">Manage Student</text><text class="process-name" x="590" y="203">Profiles</text>
+            <path class="flow-in" d="M658 158 H1050"/><text class="flow-label-green" x="850" y="145" text-anchor="middle">Save / update profile</text>
+            <path class="flow-data" d="M1050 194 H658"/><text class="flow-label-blue" x="850" y="211" text-anchor="middle">Stored profile information</text>
+            <line class="store-line" x1="1050" y1="147" x2="1050" y2="207"/><line class="store-line" x1="1050" y1="147" x2="1280" y2="147"/><line class="store-line" x1="1050" y1="207" x2="1280" y2="207"/><text class="store-id" x="1070" y="169">D1</text><text class="store-name" x="1100" y="169">Student Profiles</text>
+
+            <!-- Lane 2: Process 2.0 -->
+            <rect class="lane" x="32" y="290" width="1976" height="205" rx="14"/>
+            <text x="52" y="316" class="lane-title">02 · TEAMMATE DISCOVERY</text>
+            <rect class="entity" x="65" y="355" width="190" height="78" rx="7"/>
+            <text class="entity-text" x="160" y="389">STUDENT</text><text class="entity-sub" x="160" y="410">E1 · same entity</text>
+            <path class="flow-in" d="M255 374 H485"/><text class="flow-label-green" x="370" y="361" text-anchor="middle">Search and filter criteria</text>
+            <path class="flow-out" d="M485 412 H255"/><text class="flow-label-purple" x="370" y="429" text-anchor="middle">Search results and student profiles</text>
+            <circle class="process" cx="590" cy="394" r="68"/><text class="process-id" x="590" y="380">2.0</text><text class="process-name" x="590" y="402">Discover</text><text class="process-name" x="590" y="421">Teammates</text>
+            <path class="flow-data" d="M1050 374 H658"/><text class="flow-label-blue" x="850" y="361" text-anchor="middle">Student profile information</text>
+            <line class="store-line" x1="1050" y1="363" x2="1050" y2="423"/><line class="store-line" x1="1050" y1="363" x2="1280" y2="363"/><line class="store-line" x1="1050" y1="423" x2="1280" y2="423"/><text class="store-id" x="1070" y="385">D1</text><text class="store-name" x="1100" y="385">Student Profiles</text>
+            <path class="flow-data" d="M1510 412 H658"/><text class="flow-label-blue" x="1090" y="447" text-anchor="middle">Collaboration scores and verified team history</text>
+            <line class="store-line" x1="1510" y1="363" x2="1510" y2="423"/><line class="store-line" x1="1510" y1="363" x2="1740" y2="363"/><line class="store-line" x1="1510" y1="423" x2="1740" y2="423"/><text class="store-id" x="1530" y="385">D4</text><text class="store-name" x="1560" y="385">Collaboration Scores &amp; History</text>
+
+            <!-- Lane 3: Process 3.0 -->
+            <rect class="lane" x="32" y="508" width="1976" height="205" rx="14"/>
+            <text x="52" y="534" class="lane-title">03 · TEAM FORMATION AND VERIFICATION</text>
+            <rect class="entity" x="65" y="573" width="190" height="78" rx="7"/><text class="entity-text" x="160" y="607">STUDENT</text><text class="entity-sub" x="160" y="628">E1 · same entity</text>
+            <path class="flow-in" d="M255 592 H485"/><text class="flow-label-green" x="370" y="579" text-anchor="middle">Team creation, invitations and membership responses</text>
+            <path class="flow-out" d="M485 630 H255"/><text class="flow-label-purple" x="370" y="647" text-anchor="middle">Invitation and verification status</text>
+            <circle class="process" cx="590" cy="612" r="68"/><text class="process-id" x="590" y="598">3.0</text><text class="process-name" x="590" y="620">Manage Team Formation</text><text class="process-name" x="590" y="639">&amp; Verification</text>
+            <path class="flow-data" d="M1050 592 H658"/><text class="flow-label-blue" x="850" y="579" text-anchor="middle">Student information</text>
+            <line class="store-line" x1="1050" y1="581" x2="1050" y2="641"/><line class="store-line" x1="1050" y1="581" x2="1280" y2="581"/><line class="store-line" x1="1050" y1="641" x2="1280" y2="641"/><text class="store-id" x="1070" y="603">D1</text><text class="store-name" x="1100" y="603">Student Profiles</text>
+            <path class="flow-data" d="M1510 592 H658"/><text class="flow-label-blue" x="1090" y="579" text-anchor="middle">Existing team and invitation records</text>
+            <path class="flow-in" d="M658 630 H1510"/><text class="flow-label-green" x="1090" y="647" text-anchor="middle">Updated team and invitation records</text>
+            <line class="store-line" x1="1510" y1="581" x2="1510" y2="641"/><line class="store-line" x1="1510" y1="581" x2="1740" y2="581"/><line class="store-line" x1="1510" y1="641" x2="1740" y2="641"/><text class="store-id" x="1530" y="603">D2</text><text class="store-name" x="1560" y="603">Team &amp; Invitation Records</text>
+
+            <!-- Lane 4: Process 4.0 -->
+            <rect class="lane" x="32" y="726" width="1976" height="205" rx="14"/>
+            <text x="52" y="752" class="lane-title">04 · PEER RATINGS</text>
+            <rect class="entity" x="65" y="791" width="190" height="78" rx="7"/><text class="entity-text" x="160" y="825">STUDENT</text><text class="entity-sub" x="160" y="846">E1 · same entity</text>
+            <path class="flow-in" d="M255 810 H485"/><text class="flow-label-green" x="370" y="797" text-anchor="middle">Peer ratings and project completion</text>
+            <path class="flow-out" d="M485 848 H255"/><text class="flow-label-purple" x="370" y="865" text-anchor="middle">Rating submission confirmation</text>
+            <circle class="process" cx="590" cy="830" r="68"/><text class="process-id" x="590" y="816">4.0</text><text class="process-name" x="590" y="838">Manage Peer</text><text class="process-name" x="590" y="857">Ratings</text>
+            <path class="flow-data" d="M1050 810 H658"/><text class="flow-label-blue" x="850" y="797" text-anchor="middle">Verified membership and project records</text>
+            <line class="store-line" x1="1050" y1="799" x2="1050" y2="859"/><line class="store-line" x1="1050" y1="799" x2="1280" y2="799"/><line class="store-line" x1="1050" y1="859" x2="1280" y2="859"/><text class="store-id" x="1070" y="821">D2</text><text class="store-name" x="1100" y="821">Team &amp; Invitation Records</text>
+            <path class="flow-data" d="M1510 810 H658"/><text class="flow-label-blue" x="1090" y="797" text-anchor="middle">Existing rating and submission records</text>
+            <path class="flow-in" d="M658 848 H1510"/><text class="flow-label-green" x="1090" y="865" text-anchor="middle">Validated peer rating records</text>
+            <line class="store-line" x1="1510" y1="799" x2="1510" y2="859"/><line class="store-line" x1="1510" y1="799" x2="1740" y2="799"/><line class="store-line" x1="1510" y1="859" x2="1740" y2="859"/><text class="store-id" x="1530" y="821">D3</text><text class="store-name" x="1560" y="821">Peer Rating Records</text>
+
+            <!-- Lane 5: Process 5.0 -->
+            <rect class="lane" x="32" y="944" width="1976" height="205" rx="14"/>
+            <text x="52" y="970" class="lane-title">05 · COLLABORATION REPUTATION</text>
+            <rect class="entity" x="65" y="1009" width="190" height="78" rx="7"/><text class="entity-text" x="160" y="1043">STUDENT</text><text class="entity-sub" x="160" y="1064">E1 · same entity</text>
+            <path class="flow-in" d="M255 1028 H485"/><text class="flow-label-green" x="370" y="1015" text-anchor="middle">Score and history requests</text>
+            <path class="flow-out" d="M485 1066 H255"/><text class="flow-label-purple" x="370" y="1083" text-anchor="middle">Collaboration scores and team history</text>
+            <circle class="process" cx="590" cy="1048" r="68"/><text class="process-id" x="590" y="1034">5.0</text><text class="process-name" x="590" y="1056">Manage Collaboration</text><text class="process-name" x="590" y="1075">Reputation</text>
+            <path class="flow-data" d="M1000 1028 H658"/><text class="flow-label-blue" x="820" y="1015" text-anchor="middle">Verified team history</text>
+            <line class="store-line" x1="1000" y1="1017" x2="1000" y2="1077"/><line class="store-line" x1="1000" y1="1017" x2="1190" y2="1017"/><line class="store-line" x1="1000" y1="1077" x2="1190" y2="1077"/><text class="store-id" x="1018" y="1039">D2</text><text class="store-name" x="1045" y="1039">Team &amp; Invitation Records</text>
+            <path class="flow-data" d="M1350 1048 H658"/><text class="flow-label-blue" x="1095" y="1035" text-anchor="middle">Validated peer rating data</text>
+            <line class="store-line" x1="1350" y1="1017" x2="1350" y2="1077"/><line class="store-line" x1="1350" y1="1017" x2="1530" y2="1017"/><line class="store-line" x1="1350" y1="1077" x2="1530" y2="1077"/><text class="store-id" x="1368" y="1039">D3</text><text class="store-name" x="1395" y="1039">Peer Rating Records</text>
+            <path class="flow-in" d="M658 1068 H1690"/><text class="flow-label-green" x="1165" y="1085" text-anchor="middle">Updated collaboration scores and history</text>
+            <line class="store-line" x1="1690" y1="1017" x2="1690" y2="1077"/><line class="store-line" x1="1690" y1="1017" x2="1990" y2="1017"/><line class="store-line" x1="1690" y1="1077" x2="1990" y2="1077"/><text class="store-id" x="1708" y="1039">D4</text><text class="store-name" x="1735" y="1039">Collaboration Scores &amp; History</text>
+
+            <!-- Lane 6: Process 6.0 -->
+            <rect class="lane" x="32" y="1162" width="1976" height="205" rx="14"/>
+            <text x="52" y="1188" class="lane-title">06 · ADMINISTRATIVE FUNCTIONS</text>
+            <rect class="entity admin" x="65" y="1227" width="190" height="78" rx="7"/><text class="entity-text" x="160" y="1258" style="fill:#c4b5fd">ADMIN /</text><text class="entity-text" x="160" y="1276" style="fill:#c4b5fd">COORDINATOR</text>
+            <path class="flow-in" d="M255 1246 H485"/><text class="flow-label-green" x="370" y="1233" text-anchor="middle">Monitoring and report requests</text>
+            <path class="flow-out" d="M485 1284 H255"/><text class="flow-label-purple" x="370" y="1301" text-anchor="middle">Team rosters, alerts and reports</text>
+            <circle class="process" cx="590" cy="1266" r="68"/><text class="process-id" x="590" y="1252">6.0</text><text class="process-name" x="590" y="1274">Manage Administrative</text><text class="process-name" x="590" y="1293">Functions</text>
+            <path class="flow-data" d="M1050 1246 H658"/><text class="flow-label-blue" x="850" y="1233" text-anchor="middle">Team and membership records · D2</text>
+            <path class="flow-data" d="M1350 1266 H658"/><text class="flow-label-blue" x="1005" y="1288" text-anchor="middle">Peer rating records · D3</text>
+            <path class="flow-data" d="M1650 1286 H658"/><text class="flow-label-blue" x="1150" y="1310" text-anchor="middle">Collaboration scores and history · D4</text>
+            <line class="store-line" x1="1050" y1="1219" x2="1050" y2="1279"/><line class="store-line" x1="1050" y1="1219" x2="1275" y2="1219"/><line class="store-line" x1="1050" y1="1279" x2="1275" y2="1279"/><text class="store-id" x="1070" y="1241">D2</text><text class="store-name" x="1100" y="1241">Team &amp; Invitation Records</text>
+            <line class="store-line" x1="1350" y1="1239" x2="1350" y2="1299"/><line class="store-line" x1="1350" y1="1239" x2="1575" y2="1239"/><line class="store-line" x1="1350" y1="1299" x2="1575" y2="1299"/><text class="store-id" x="1370" y="1261">D3</text><text class="store-name" x="1400" y="1261">Peer Rating Records</text>
+            <line class="store-line" x1="1650" y1="1259" x2="1650" y2="1319"/><line class="store-line" x1="1650" y1="1259" x2="1880" y2="1259"/><line class="store-line" x1="1650" y1="1319" x2="1880" y2="1319"/><text class="store-id" x="1670" y="1281">D4</text><text class="store-name" x="1700" y="1281">Collaboration Scores &amp; History</text>
+
+            <text x="38" y="1430" fill="#71717a" font-family="Inter,sans-serif" font-size="12">Note: Repeated E1 and D1–D4 symbols are layout repetitions of the same logical external entity and data stores, used to keep the process lanes readable.</text>
+            <text x="38" y="1455" fill="#52525b" font-family="JetBrains Mono,monospace" font-size="10">PROCESS BUBBLE = PROCESS · RECTANGLE = EXTERNAL ENTITY · PARALLEL LINES = DATA STORE · ARROW = DATA FLOW</text>
+          </svg>
+        </div>
+        <div class="diagram-legend"><span class="legend-item"><span class="legend-shape"></span> External entity</span><span class="legend-item"><span class="legend-circle"></span> Process</span><span class="legend-item"><span class="legend-store"></span> Data store</span><span class="legend-item">→ Data flow</span></div>
+        <div class="diagram-caption">Figure 2. DFD Level 0 for the proposed Quorum system. Repeated external-entity and data-store symbols represent the same logical entity or store and are used to improve diagram readability.</div>
+      </div>
+
+      <div class="section-intro reveal" style="margin-top:3rem">
+        <span class="section-kicker">05 / Process Breakdown</span>
+        <h2>Six major <span class="gradient">processes</span></h2>
+        <p>Each process is aligned with the six main functional branches in the Week 6 Proposed FDD.</p>
+      </div>
+      <div class="process-grid reveal">
+        <article class="process-card"><div class="process-number">1.0</div><div><h3>Manage Student Profiles</h3><p>Registers students and manages account information, skills, portfolio links and availability.</p></div></article>
+        <article class="process-card"><div class="process-number">2.0</div><div><h3>Discover Teammates</h3><p>Searches and filters student profiles, then presents relevant teammate information and collaboration history.</p></div></article>
+        <article class="process-card"><div class="process-number">3.0</div><div><h3>Manage Team Formation and Verification</h3><p>Creates project teams, handles invitations and records member confirmation and verification status.</p></div></article>
+        <article class="process-card"><div class="process-number">4.0</div><div><h3>Manage Peer Ratings</h3><p>Accepts and validates double-blind peer ratings after project completion.</p></div></article>
+        <article class="process-card"><div class="process-number">5.0</div><div><h3>Manage Collaboration Reputation</h3><p>Uses validated rating information and verified team history to update collaboration scores.</p></div></article>
+        <article class="process-card"><div class="process-number">6.0</div><div><h3>Manage Administrative Functions</h3><p>Provides team rosters, rating anomaly information and collaboration reports to administrators or coordinators.</p></div></article>
+      </div>
+    </section>
+
+    <section id="datastores" class="container">
+      <div class="section-intro reveal">
+        <span class="section-kicker">06 / Data Dictionary</span>
+        <h2>Quorum data <span class="gradient">stores</span></h2>
+        <p>The four logical data stores retain information that Quorum processes need to read or update. The store identifiers stay consistent throughout DFD Level 0.</p>
+      </div>
+      <div class="store-grid reveal">
+        <article class="store-card"><div class="store-head"><div class="store-symbol">D1</div><div><small>DATA STORE 01</small><h3>Student Profiles</h3></div></div><p>Student information, skills, portfolio links, availability and account/profile status.</p></article>
+        <article class="store-card"><div class="store-head"><div class="store-symbol">D2</div><div><small>DATA STORE 02</small><h3>Team and Invitation Records</h3></div></div><p>Project teams, team membership, invitations, acceptance or rejection status, membership confirmations, verification status and project completion information.</p></article>
+        <article class="store-card"><div class="store-head"><div class="store-symbol">D3</div><div><small>DATA STORE 03</small><h3>Peer Rating Records</h3></div></div><p>Submitted peer ratings, the five rating dimensions, rating submission status and validated rating information.</p></article>
+        <article class="store-card"><div class="store-head"><div class="store-symbol">D4</div><div><small>DATA STORE 04</small><h3>Collaboration Scores and History</h3></div></div><p>Calculated collaboration scores, updated student reputation and verified project team history.</p></article>
+      </div>
+    </section>
+
+    <section id="balancing" class="container">
+      <div class="section-intro reveal">
+        <span class="section-kicker">07 / Validation</span>
+        <h2>DFD <span class="gradient">Balancing</span></h2>
+        <p>Balancing ensures that decomposing the Context Diagram does not change the external information entering or leaving Quorum.</p>
+      </div>
+      <div class="balance-visual reveal">
+        <div class="balance-box"><span class="card-index">Parent view</span><h3>Context Diagram</h3><p>One process labelled 0 represents the entire Quorum system.</p><ul><li>Student input and output data</li><li>Administrator input and output data</li></ul></div>
+        <div class="balance-arrow">⇄</div>
+        <div class="balance-box"><span class="card-index">Decomposed view</span><h3>DFD Level 0</h3><p>Six processes handle the same external interactions in greater detail.</p><ul><li>Student data is handled by Processes 1.0–5.0</li><li>Administrative data is handled by Process 6.0</li></ul></div>
+      </div>
+      <div class="card reveal"><span class="card-index">Consistency check</span><h3>External flows preserved during decomposition</h3><p>The Context Diagram's grouped data flows are allocated to the relevant processes in DFD Level 0. Lower-level diagrams may split broad flows into more detailed items, but must not introduce unrelated external inputs or outputs.</p></div>
+      <div class="check-list reveal">
+        <div class="check-item"><span class="check">✓</span><span>Context Diagram contains one central process, numbered 0.</span></div>
+        <div class="check-item"><span class="check">✓</span><span>Context Diagram does not show internal data stores.</span></div>
+        <div class="check-item"><span class="check">✓</span><span>DFD Level 0 contains six numbered processes.</span></div>
+        <div class="check-item"><span class="check">✓</span><span>DFD Level 0 uses four logical data stores.</span></div>
+        <div class="check-item"><span class="check">✓</span><span>External entities do not connect directly to data stores.</span></div>
+        <div class="check-item"><span class="check">✓</span><span>Data stores do not connect directly to other data stores.</span></div>
+        <div class="check-item"><span class="check">✓</span><span>Each process has at least one input and one output.</span></div>
+        <div class="check-item"><span class="check">✓</span><span>External inputs and outputs remain consistent across both diagrams.</span></div>
+      </div>
+      <div class="diagram-note reveal"><strong>Modelling reminder:</strong> A DFD shows how data moves between external entities, processes and data stores. It does not show the chronological order of tasks like a flowchart or activity diagram.</div>
+    </section>
+
+    <section class="container">
+      <div class="closing reveal">
+        <span class="section-kicker">08 / Conclusion</span>
+        <h2>From system boundary to <span class="gradient">data movement</span></h2>
+        <p>Weekly Progress 7 establishes Quorum's external interactions, six internal processes and four logical data stores. These models provide a structured view of how information is received, processed, stored and returned.</p>
+        <div class="closing-phrase">Quorum: <span>Find.</span> <span>Verify.</span> <span>Rate.</span></div>
+        <p>Quorum Labs · OCC 10</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>Quorum Labs (OCC 10)</strong> — WIA2006 Systems Analysis, Modelling and Design</p>
+      <p style="margin-top:.45rem;font-family:var(--mono);font-size:.72rem">Lecturer: Dr. Muhamad Nur Firdaus bin Sahran</p>
+    </div>
+  </footer>
+
+  <script>
+    // Subtle ambient motion. The page remains usable without GSAP or external animation libraries.
+    const orb1 = document.getElementById('orb1');
+    const orb2 = document.getElementById('orb2');
+    const orb3 = document.getElementById('orb3');
+    let pointerX = 0, pointerY = 0;
+    document.addEventListener('mousemove', (event) => {
+      pointerX = (event.clientX / window.innerWidth - .5) * 18;
+      pointerY = (event.clientY / window.innerHeight - .5) * 18;
+      if (orb1) orb1.style.transform = `translate(${pointerX}px, ${pointerY}px)`;
+      if (orb2) orb2.style.transform = `translate(${-pointerX * .7}px, ${pointerY * .5}px)`;
+      if (orb3) orb3.style.transform = `translate(${pointerX * .4}px, ${-pointerY * .7}px)`;
+    });
+
+    const nav = document.getElementById('nav');
+    const progress = document.getElementById('scrollProgress');
+    function updateScroll() {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+      progress.style.width = `${percent}%`;
+      nav.classList.toggle('scrolled', window.scrollY > 35);
+    }
+    window.addEventListener('scroll', updateScroll, { passive: true });
+    updateScroll();
+
+    // Mouse-follow highlight on cards.
+    document.querySelectorAll('.card, .process-card, .store-card').forEach((element) => {
+      element.addEventListener('mousemove', (event) => {
+        const rect = element.getBoundingClientRect();
+        element.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+        element.style.setProperty('--my', `${event.clientY - rect.top}px`);
+      });
+    });
+
+    // Scroll reveal with a graceful fallback for browsers without IntersectionObserver.
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: .08 });
+      revealItems.forEach((item) => observer.observe(item));
+      const style = document.createElement('style');
+      style.textContent = '.reveal.visible{opacity:1;transform:translateY(0);transition:opacity .85s cubic-bezier(.23,1,.32,1),transform .85s cubic-bezier(.23,1,.32,1)}';
+      document.head.appendChild(style);
+    } else {
+      revealItems.forEach((item) => { item.style.opacity = 1; item.style.transform = 'none'; });
+    }
+
+    // Diagram zoom controls.
+    const zoomLevels = new WeakMap();
+    document.querySelectorAll('[data-zoom]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const svg = document.getElementById(button.dataset.target);
+        if (!svg) return;
+        const current = zoomLevels.get(svg) || 1;
+        let next = current;
+        if (button.dataset.zoom === 'in') next = Math.min(1.65, current + .15);
+        if (button.dataset.zoom === 'out') next = Math.max(.65, current - .15);
+        if (button.dataset.zoom === 'reset') next = 1;
+        zoomLevels.set(svg, next);
+        svg.style.width = `${next * 100}%`;
+      });
+    });
+  </script>
+</body>
+</html>
